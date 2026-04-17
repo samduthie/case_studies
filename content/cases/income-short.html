@@ -1,0 +1,651 @@
+<!doctype html><html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Income — short term</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4540;
+    --ink-light: #9a9490;
+    --ink-faint: #e8e4de;
+    --page: #faf8f4;
+    --sidebar: #f2efe9;
+    --sidebar-w: 260px;
+    --accent: #c0392b;
+    --teal: #0f6e56;
+    --teal-soft: #e1f5ee;
+    --amber: #854f0b;
+    --amber-soft: #faeeda;
+    --coral: #993c1d;
+    --coral-soft: #faece7;
+    --purple: #3c3489;
+    --purple-soft: #eeedfe;
+    --blue: #185fa5;
+    --blue-soft: #e6f1fb;
+    --green: #3b6d11;
+    --green-soft: #eaf3de;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--sidebar);
+    border-right: 1px solid var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 1.75rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .sidebar-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .sidebar-nav { padding: 1rem 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    padding: 0.5rem 1.25rem 0.35rem;
+    display: block;
+  }
+
+  .nav-section-divider {
+    border: none;
+    border-top: 1px solid var(--ink-faint);
+    margin: 0.75rem 0 0;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: rgba(0,0,0,0.04); }
+
+  .nav-item.active {
+    border-left-color: var(--accent);
+    background: rgba(192,57,43,0.06);
+  }
+
+  .nav-item-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    border: 1.5px solid var(--ink-light);
+    flex-shrink: 0;
+    margin-top: 5px;
+    transition: all 0.15s;
+  }
+
+  .nav-item-dot.dot-solution {
+    border-radius: 2px;
+    transform: rotate(45deg);
+    border-color: var(--amber);
+  }
+
+  .nav-item.active .nav-item-dot { background: var(--accent); border-color: var(--accent); }
+  .nav-item.active .nav-item-dot.dot-solution { background: var(--amber); border-color: var(--amber); }
+
+  .nav-item-text { flex: 1; }
+  .nav-item-title { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 1px; }
+  .nav-item-meta  { font-size: 11px; color: var(--ink-light); }
+
+  .nav-add {
+    margin: 0.5rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--ink-faint);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-light);
+    transition: all 0.15s;
+    background: none;
+    width: calc(100% - 2.5rem);
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .nav-add:hover { border-color: var(--ink-light); color: var(--ink-mid); }
+  .nav-add-icon { font-size: 15px; line-height: 1; }
+
+  /* CONTENT */
+  .content { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: none; }
+  .content.active { display: block; }
+
+  /* PAGE TYPE BADGE */
+  .page-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+  .type-case     { background: var(--coral-soft); color: var(--coral); }
+  .type-solution { background: var(--amber-soft); color: var(--amber); }
+
+  /* HEADER */
+  .cs-header {
+    border-bottom: 1px solid var(--ink-faint);
+    padding: 2.5rem 3rem 2rem;
+  }
+
+  .cs-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .cs-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .abw {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ink-faint);
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .abw-cell { background: white; padding: 0.85rem 1rem; }
+  .abw-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.3rem; }
+  .abw-text  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; }
+
+  /* BODY */
+  .cs-body { padding: 2.5rem 3rem 5rem; max-width: 900px; }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .card-concept { border-left: 3px solid var(--blue); scroll-margin-top: 2rem; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+  .badge-teal   { background: var(--teal-soft);   color: var(--teal); }
+  .badge-coral  { background: var(--coral-soft);  color: var(--coral); }
+  .badge-amber  { background: var(--amber-soft);  color: var(--amber); }
+  .badge-blue   { background: var(--blue-soft);   color: var(--blue); }
+  .badge-green  { background: var(--green-soft);  color: var(--green); }
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .card-body { font-size: 14px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 0.6rem; }
+
+  .ref {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+    border-left: 2px solid var(--ink-faint);
+    padding-left: 0.75rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+
+  .ref em { font-style: normal; text-decoration: underline; text-decoration-color: var(--ink-faint); }
+
+  .concept-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    border: 1px solid #cde2f5;
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: background 0.15s;
+  }
+
+  .concept-link:hover { background: #cde2f5; }
+  .concept-link::before { content: "→"; font-size: 11px; }
+
+  /* FUNNEL */
+  .funnel { margin: 1rem 0; display: flex; flex-direction: column; gap: 4px; }
+
+  .funnel-stage {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .funnel-stage-label { font-weight: 500; min-width: 155px; color: var(--ink); }
+  .funnel-stage-desc  { color: var(--ink-mid); font-size: 12px; line-height: 1.4; flex: 1; }
+  .funnel-stage.f1 { background: #f0f7ff; border-color: #cde2f5; }
+  .funnel-stage.f2 { background: #e8f4ef; border-color: #b8dece; }
+  .funnel-stage.f3 { background: #fdf3e3; border-color: #f0d8a8; }
+  .funnel-stage.f4 { background: #fdecea; border-color: #f5c4bb; }
+  .funnel-stage.f5 { background: #f0ebe8; border-color: #ddd5ce; }
+  .funnel-stage.highlighted { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .funnel-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: white;
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* TABLES */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.75rem 0; }
+  .data-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); padding: 0 0.75rem 0.5rem; border-bottom: 1px solid var(--ink-faint); }
+  .data-table td { padding: 0.5rem 0.75rem; color: var(--ink-mid); border-bottom: 1px solid var(--ink-faint); vertical-align: top; line-height: 1.5; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td:first-child { font-weight: 500; color: var(--ink); }
+  .col-bad  { color: var(--accent) !important; }
+  .col-good { color: var(--teal) !important; }
+
+  /* PIPELINE */
+  .pipeline { display: flex; flex-direction: column; gap: 4px; margin: 0.75rem 0; }
+
+  .pipeline-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .pipeline-label { font-weight: 500; min-width: 130px; color: var(--ink); }
+  .pipeline-desc  { color: var(--ink-mid); font-size: 12px; flex: 1; }
+  .pipeline-tag   { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .p-live    { background: #e8f4ef; border-color: #b8dece; }
+  .p-waiting { background: #fdf3e3; border-color: #f0d8a8; }
+  .p-ice     { background: #f0f7ff; border-color: #cde2f5; }
+  .tag-live    { background: var(--teal);   color: white; }
+  .tag-waiting { background: var(--amber);  color: white; }
+  .tag-ice     { background: var(--blue);   color: white; }
+
+  /* SOLUTION TRACKS */
+  .track { border: 1px solid var(--ink-faint); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+
+  .track-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .track-header.track-urgent { background: #fdecea; }
+  .track-header.track-mid    { background: #fdf3e3; }
+  .track-header.track-supp   { background: #f0ebe8; }
+
+  .track-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 600; color: var(--ink); flex: 1; }
+
+  .track-deadline {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .track-urgent .track-deadline { background: var(--accent); color: white; }
+  .track-mid    .track-deadline { background: var(--amber);  color: white; }
+  .track-supp   .track-deadline { background: var(--ink-light); color: white; }
+
+  .track-body { background: white; padding: 1.25rem 1.5rem; }
+
+  .solution-option {
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .solution-option.opt-strong { border-color: #b8dece; background: #f4fbf8; }
+  .solution-option.opt-mid    { border-color: #f0d8a8; background: #fffdf5; }
+  .solution-option.opt-weak   { background: white; }
+
+  .opt-icon  { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .opt-body  { flex: 1; }
+  .opt-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .opt-desc  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; margin-bottom: 0.4rem; }
+  .opt-meta  { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .opt-tag { font-size: 11px; padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+  .tag-speed  { background: var(--blue-soft);  color: var(--blue); }
+  .tag-amount { background: var(--green-soft); color: var(--green); }
+  .tag-effort { background: var(--amber-soft); color: var(--amber); }
+  .tag-risk   { background: var(--coral-soft); color: var(--coral); }
+
+  /* STEPS */
+  .steps-list { list-style: none; }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .step-text { font-size: 14px; color: var(--ink-mid); line-height: 1.6; }
+  .step-text strong { font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.1rem; }
+
+  /* READING LIST */
+  .reading-list { background: var(--ink); color: white; border-radius: 6px; padding: 1.5rem 1.75rem; margin-top: 1.5rem; }
+  .reading-list-title { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+  .reading-list ol { list-style: none; counter-reset: book; }
+  .reading-list li { counter-increment: book; display: flex; gap: 0.75rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.75); }
+  .reading-list li:last-child { border-bottom: none; }
+  .reading-list li::before { content: counter(book); font-size: 11px; color: rgba(255,255,255,0.3); min-width: 14px; flex-shrink: 0; }
+  .reading-list li em { font-style: normal; color: white; font-weight: 500; }
+
+  /* PLACEHOLDER */
+  .placeholder-card { border: 2px dashed var(--ink-faint); border-radius: 6px; padding: 2rem; text-align: center; color: var(--ink-light); font-size: 14px; line-height: 1.6; }
+  .placeholder-card strong { display: block; color: var(--ink-mid); margin-bottom: 0.25rem; font-weight: 500; }
+
+  .divider { border: none; border-top: 1px solid var(--ink-faint); margin: 2.5rem 0; }
+
+  /* MOBILE */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem; left: 1rem;
+    z-index: 200;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 700px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+    .sidebar.open { transform: translateX(0); }
+    .content { margin-left: 0; }
+    .cs-header, .cs-body { padding: 2rem 1.25rem; }
+    .abw { grid-template-columns: 1fr; }
+    .mobile-nav-toggle { display: block; }
+    .cs-header { padding-top: 3.5rem; }
+  }
+
+
+
+  .prompt-block {
+    background: #1a1814;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.15s;
+  }
+
+  .prompt-block:hover { opacity: 0.9; }
+
+  .prompt-copy-hint {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.75rem;
+  }
+
+  .prompt-block.copied .prompt-copy-hint {
+    color: #5dcaa5;
+  }
+
+  .prompt-text {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }</style></head><body><main class="content" id="page-income-short">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Solution · Personal finance · April 2026</p>
+    <span class="page-type-badge type-solution">Solution</span>
+    <h2 class="cs-title">Income — short term</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Current position</p><p class="abw-text">~£500–600/month income support. Holiday coming up. Need £200–400 by Tuesday</p></div>
+      <div class="abw-cell"><p class="abw-label">Where I need to be</p><p class="abw-text">£200–400 in hand before Tuesday to cover the holiday</p></div>
+      <div class="abw-cell"><p class="abw-label">Time available</p><p class="abw-text">4 days (Friday → Tuesday)</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <section class="section">
+      <p class="section-label">Solution tracks</p>
+
+      <div class="track">
+        <div class="track-header track-urgent">
+          <span class="track-title">MTG cards — Facebook groups</span>
+          <span class="track-deadline">Best bet for Tuesday</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">You have £2–3k of cards, organised and sleeved. Facebook MTG buy/sell groups move fast — local collection means cash in hand same or next day. List your top 10–15 most valuable cards today at 5–10% below Cardmarket price to attract fast buyers.</p>
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">📋</div>
+            <div class="opt-body">
+              <p class="opt-title">List top cards on Facebook MTG groups today</p>
+              <p class="opt-desc">UK MTG Trading, local Liverpool groups. First serious offer that gets you to £200+ — take it.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Today</span>
+                <span class="opt-tag tag-amount">£150–300 realistic</span>
+                <span class="opt-tag tag-effort">Low effort</span>
+              </div>
+            </div>
+          </div>
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">🃏</div>
+            <div class="opt-body">
+              <p class="opt-title">List full collection on Cardmarket simultaneously</p>
+              <p class="opt-desc">Won't hit Tuesday (5–7 day payment) but funds next week. Do this in parallel — same effort, different timeline.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Today — pays next week</span>
+                <span class="opt-tag tag-amount">£200–600+ over time</span>
+                <span class="opt-tag tag-effort">Medium effort</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-header track-mid">
+          <span class="track-title">TKA invoice — chase payment</span>
+          <span class="track-deadline">Money already earned</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">You did a £350 training day yesterday. That money exists — it's sitting in their accounts payable. Chasing a legitimate invoice is professionalism, not pestering.</p>
+          <div class="solution-option opt-mid">
+            <div class="opt-icon">📞</div>
+            <div class="opt-body">
+              <p class="opt-title">Message TKA today about invoice timing</p>
+              <p class="opt-desc">Keep it light — "just wanted to check payment timing as I have something coming up." Most organisations will expedite if asked nicely.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Message today</span>
+                <span class="opt-tag tag-amount">£350 — already earned</span>
+                <span class="opt-tag tag-effort">5 minutes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-header track-supp">
+          <span class="track-title">Games at CEX</span>
+          <span class="track-deadline">Supplementary</span>
+        </div>
+        <div class="track-body">
+          <div class="solution-option opt-weak">
+            <div class="opt-icon">🎮</div>
+            <div class="opt-body">
+              <p class="opt-title">Sell games at CEX this weekend</p>
+              <p class="opt-desc">Probably £30–80 on its own. Not enough alone but adds up. Zero friction, instant cash.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">This weekend</span>
+                <span class="opt-tag tag-amount">£30–80</span>
+                <span class="opt-tag tag-effort">Very low</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — in order</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Today — list top MTG cards on Facebook groups</strong>UK MTG buy/sell groups. Price 5–10% below Cardmarket. Take first offer that gets you to £200+.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Today — message TKA about invoice timing</strong>Light and friendly. 5 minutes, £350 potentially accelerated.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Today/tomorrow — list full collection on Cardmarket</strong>Won't hit Tuesday but funds next week. Do in parallel.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Weekend — CEX run with games</strong>Supplementary. Every £20 counts toward Tuesday.</p></li>
+        <li class="step"><div class="step-num">5</div><p class="step-text"><strong>Monday — follow up any Facebook leads</strong>Chase anyone who showed interest. Offer local collection, be flexible on meeting point.</p></li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Note to self — how to avoid this in future</p>
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">Emergency cash shouldn't come from assets</h3>
+        <p class="card-body">Selling MTG cards and games works once. It's not repeatable income. The fact that this is the most realistic Tuesday option is a signal — not a solution. The goal isn't to have better emergency options. It's to not have emergencies.</p>
+        <p class="card-body">The long term income solution (see sidebar) is the thing that makes this conversation unnecessary in future.</p>
+      </div>
+    </section>
+  </div>
+</main></body></html>

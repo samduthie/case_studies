@@ -1,0 +1,746 @@
+<!doctype html><html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>NESO training day</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4540;
+    --ink-light: #9a9490;
+    --ink-faint: #e8e4de;
+    --page: #faf8f4;
+    --sidebar: #f2efe9;
+    --sidebar-w: 260px;
+    --accent: #c0392b;
+    --teal: #0f6e56;
+    --teal-soft: #e1f5ee;
+    --amber: #854f0b;
+    --amber-soft: #faeeda;
+    --coral: #993c1d;
+    --coral-soft: #faece7;
+    --purple: #3c3489;
+    --purple-soft: #eeedfe;
+    --blue: #185fa5;
+    --blue-soft: #e6f1fb;
+    --green: #3b6d11;
+    --green-soft: #eaf3de;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--sidebar);
+    border-right: 1px solid var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 1.75rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .sidebar-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .sidebar-nav { padding: 1rem 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    padding: 0.5rem 1.25rem 0.35rem;
+    display: block;
+  }
+
+  .nav-section-divider {
+    border: none;
+    border-top: 1px solid var(--ink-faint);
+    margin: 0.75rem 0 0;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: rgba(0,0,0,0.04); }
+
+  .nav-item.active {
+    border-left-color: var(--accent);
+    background: rgba(192,57,43,0.06);
+  }
+
+  .nav-item-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    border: 1.5px solid var(--ink-light);
+    flex-shrink: 0;
+    margin-top: 5px;
+    transition: all 0.15s;
+  }
+
+  .nav-item-dot.dot-solution {
+    border-radius: 2px;
+    transform: rotate(45deg);
+    border-color: var(--amber);
+  }
+
+  .nav-item.active .nav-item-dot { background: var(--accent); border-color: var(--accent); }
+  .nav-item.active .nav-item-dot.dot-solution { background: var(--amber); border-color: var(--amber); }
+
+  .nav-item-text { flex: 1; }
+  .nav-item-title { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 1px; }
+  .nav-item-meta  { font-size: 11px; color: var(--ink-light); }
+
+  .nav-add {
+    margin: 0.5rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--ink-faint);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-light);
+    transition: all 0.15s;
+    background: none;
+    width: calc(100% - 2.5rem);
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .nav-add:hover { border-color: var(--ink-light); color: var(--ink-mid); }
+  .nav-add-icon { font-size: 15px; line-height: 1; }
+
+  /* CONTENT */
+  .content { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: none; }
+  .content.active { display: block; }
+
+  /* PAGE TYPE BADGE */
+  .page-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+  .type-case     { background: var(--coral-soft); color: var(--coral); }
+  .type-solution { background: var(--amber-soft); color: var(--amber); }
+
+  /* HEADER */
+  .cs-header {
+    border-bottom: 1px solid var(--ink-faint);
+    padding: 2.5rem 3rem 2rem;
+  }
+
+  .cs-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .cs-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .abw {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ink-faint);
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .abw-cell { background: white; padding: 0.85rem 1rem; }
+  .abw-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.3rem; }
+  .abw-text  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; }
+
+  /* BODY */
+  .cs-body { padding: 2.5rem 3rem 5rem; max-width: 900px; }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .card-concept { border-left: 3px solid var(--blue); scroll-margin-top: 2rem; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+  .badge-teal   { background: var(--teal-soft);   color: var(--teal); }
+  .badge-coral  { background: var(--coral-soft);  color: var(--coral); }
+  .badge-amber  { background: var(--amber-soft);  color: var(--amber); }
+  .badge-blue   { background: var(--blue-soft);   color: var(--blue); }
+  .badge-green  { background: var(--green-soft);  color: var(--green); }
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .card-body { font-size: 14px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 0.6rem; }
+
+  .ref {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+    border-left: 2px solid var(--ink-faint);
+    padding-left: 0.75rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+
+  .ref em { font-style: normal; text-decoration: underline; text-decoration-color: var(--ink-faint); }
+
+  .concept-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    border: 1px solid #cde2f5;
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: background 0.15s;
+  }
+
+  .concept-link:hover { background: #cde2f5; }
+  .concept-link::before { content: "→"; font-size: 11px; }
+
+  /* FUNNEL */
+  .funnel { margin: 1rem 0; display: flex; flex-direction: column; gap: 4px; }
+
+  .funnel-stage {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .funnel-stage-label { font-weight: 500; min-width: 155px; color: var(--ink); }
+  .funnel-stage-desc  { color: var(--ink-mid); font-size: 12px; line-height: 1.4; flex: 1; }
+  .funnel-stage.f1 { background: #f0f7ff; border-color: #cde2f5; }
+  .funnel-stage.f2 { background: #e8f4ef; border-color: #b8dece; }
+  .funnel-stage.f3 { background: #fdf3e3; border-color: #f0d8a8; }
+  .funnel-stage.f4 { background: #fdecea; border-color: #f5c4bb; }
+  .funnel-stage.f5 { background: #f0ebe8; border-color: #ddd5ce; }
+  .funnel-stage.highlighted { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .funnel-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: white;
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* TABLES */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.75rem 0; }
+  .data-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); padding: 0 0.75rem 0.5rem; border-bottom: 1px solid var(--ink-faint); }
+  .data-table td { padding: 0.5rem 0.75rem; color: var(--ink-mid); border-bottom: 1px solid var(--ink-faint); vertical-align: top; line-height: 1.5; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td:first-child { font-weight: 500; color: var(--ink); }
+  .col-bad  { color: var(--accent) !important; }
+  .col-good { color: var(--teal) !important; }
+
+  /* PIPELINE */
+  .pipeline { display: flex; flex-direction: column; gap: 4px; margin: 0.75rem 0; }
+
+  .pipeline-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .pipeline-label { font-weight: 500; min-width: 130px; color: var(--ink); }
+  .pipeline-desc  { color: var(--ink-mid); font-size: 12px; flex: 1; }
+  .pipeline-tag   { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .p-live    { background: #e8f4ef; border-color: #b8dece; }
+  .p-waiting { background: #fdf3e3; border-color: #f0d8a8; }
+  .p-ice     { background: #f0f7ff; border-color: #cde2f5; }
+  .tag-live    { background: var(--teal);   color: white; }
+  .tag-waiting { background: var(--amber);  color: white; }
+  .tag-ice     { background: var(--blue);   color: white; }
+
+  /* SOLUTION TRACKS */
+  .track { border: 1px solid var(--ink-faint); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+
+  .track-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .track-header.track-urgent { background: #fdecea; }
+  .track-header.track-mid    { background: #fdf3e3; }
+  .track-header.track-supp   { background: #f0ebe8; }
+
+  .track-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 600; color: var(--ink); flex: 1; }
+
+  .track-deadline {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .track-urgent .track-deadline { background: var(--accent); color: white; }
+  .track-mid    .track-deadline { background: var(--amber);  color: white; }
+  .track-supp   .track-deadline { background: var(--ink-light); color: white; }
+
+  .track-body { background: white; padding: 1.25rem 1.5rem; }
+
+  .solution-option {
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .solution-option.opt-strong { border-color: #b8dece; background: #f4fbf8; }
+  .solution-option.opt-mid    { border-color: #f0d8a8; background: #fffdf5; }
+  .solution-option.opt-weak   { background: white; }
+
+  .opt-icon  { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .opt-body  { flex: 1; }
+  .opt-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .opt-desc  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; margin-bottom: 0.4rem; }
+  .opt-meta  { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .opt-tag { font-size: 11px; padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+  .tag-speed  { background: var(--blue-soft);  color: var(--blue); }
+  .tag-amount { background: var(--green-soft); color: var(--green); }
+  .tag-effort { background: var(--amber-soft); color: var(--amber); }
+  .tag-risk   { background: var(--coral-soft); color: var(--coral); }
+
+  /* STEPS */
+  .steps-list { list-style: none; }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .step-text { font-size: 14px; color: var(--ink-mid); line-height: 1.6; }
+  .step-text strong { font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.1rem; }
+
+  /* READING LIST */
+  .reading-list { background: var(--ink); color: white; border-radius: 6px; padding: 1.5rem 1.75rem; margin-top: 1.5rem; }
+  .reading-list-title { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+  .reading-list ol { list-style: none; counter-reset: book; }
+  .reading-list li { counter-increment: book; display: flex; gap: 0.75rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.75); }
+  .reading-list li:last-child { border-bottom: none; }
+  .reading-list li::before { content: counter(book); font-size: 11px; color: rgba(255,255,255,0.3); min-width: 14px; flex-shrink: 0; }
+  .reading-list li em { font-style: normal; color: white; font-weight: 500; }
+
+  /* PLACEHOLDER */
+  .placeholder-card { border: 2px dashed var(--ink-faint); border-radius: 6px; padding: 2rem; text-align: center; color: var(--ink-light); font-size: 14px; line-height: 1.6; }
+  .placeholder-card strong { display: block; color: var(--ink-mid); margin-bottom: 0.25rem; font-weight: 500; }
+
+  .divider { border: none; border-top: 1px solid var(--ink-faint); margin: 2.5rem 0; }
+
+  /* MOBILE */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem; left: 1rem;
+    z-index: 200;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 700px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+    .sidebar.open { transform: translateX(0); }
+    .content { margin-left: 0; }
+    .cs-header, .cs-body { padding: 2rem 1.25rem; }
+    .abw { grid-template-columns: 1fr; }
+    .mobile-nav-toggle { display: block; }
+    .cs-header { padding-top: 3.5rem; }
+  }
+
+
+
+  .prompt-block {
+    background: #1a1814;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.15s;
+  }
+
+  .prompt-block:hover { opacity: 0.9; }
+
+  .prompt-copy-hint {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.75rem;
+  }
+
+  .prompt-block.copied .prompt-copy-hint {
+    color: #5dcaa5;
+  }
+
+  .prompt-text {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }</style></head><body><main class="content" id="page-tka-course">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Case study · TKA / NESO · April 2026</p>
+    <span class="page-type-badge type-case">Case study</span>
+    <h2 class="cs-title">NESO training day — git &amp; ADO</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Action taken</p><p class="abw-text">Delivered a full day git and ADO training course to 13 NESO delegates. Went in cold with no briefing on the client or their needs.</p></div>
+      <div class="abw-cell"><p class="abw-label">Behaviour wanted</p><p class="abw-text">Delegates engaged, learning what they came for, leaving with something concrete and useful. A session that felt good to deliver.</p></div>
+      <div class="abw-cell"><p class="abw-label">What happened</p><p class="abw-text">Strong morning, deteriorated after lunch. Room disengaged by 3:30pm. Mismatch between content delivered and what the room actually needed. Forgot the quiz. Left feeling miserable.</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="section">
+      <p class="section-label">What was really going on — three threads</p>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Thread 1 — You never found out what they actually needed</h3>
+        <p class="card-body">The icebreaker asked for a fun fact. You asked a bit about backgrounds. But the one question that would have changed the entire day — "what do you actually want to get out of today?" — never got asked directly.</p>
+        <p class="card-body">What you discovered too late: a data analysis team, mostly Excel users, being put through a git and ADO course. Not there to become git experts. Almost certainly there to understand governance, policies, and how to set up a correct workflow for their move into ADO. That's a completely different course to the one you delivered.</p>
+        <p class="card-body">This wasn't your fault entirely — TKA gave you no briefing. But there was a 30-minute window at the start of the day where you could have diagnosed the room and adjusted. That window wasn't used.</p>
+        <span class="ref">The Mom Test principle — Rob Fitzpatrick, <em>The Mom Test</em> (2013). Ask about what people actually need before presenting what you have. Applies equally to training as to sales.</span>
+        <a class="concept-link" href="#concept-needs-diagnosis">Understand needs diagnosis</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Thread 2 — You undermined your own authority</h3>
+        <p class="card-body">You said "I'm just a dev" several times. You were worried they knew more than you. In reality, most of them were Excel users who desperately wanted someone to steer the ship and tell them what to think.</p>
+        <p class="card-body">The painful irony: you spent the morning worrying about being found out, showing reflog and detached heads to prove your credentials — while they spent the morning wanting direction and certainty, not depth. You were both performing confidence at each other while both feeling uncertain.</p>
+        <p class="card-body">The one person who challenged you on git semantics ("it's dynamic, not static") wasn't undermining you — he was engaging. That's actually the best thing that can happen in a technical room. But it probably landed harder than it should have given how shaky your authority already felt.</p>
+        <span class="ref">Amy Cuddy, <em>Presence</em> (2015) — how projected confidence affects group dynamics. Also relates to imposter syndrome literature: Pauline Clance &amp; Suzanne Imes, "The Imposter Phenomenon" (1978).</span>
+        <a class="concept-link" href="#concept-trainer-authority">Understand trainer authority</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Thread 3 — You taught to your interests, not their needs</h3>
+        <p class="card-body">When you hit the reflog and detached head slides, your instinct was generous — the slide doesn't explain this properly, they should know it, it's foundational. But you made a unilateral decision about what they needed without checking.</p>
+        <p class="card-body">The result: a room of Excel users getting a deep dive on git internals they didn't ask for and couldn't yet use. They absorbed it politely — because they were polite — but it wasn't what they came for. And the energy it consumed left less room for the ADO governance content they actually needed.</p>
+        <p class="card-body">This connects directly to Thread 1. If you'd known in the first 30 minutes what they were actually there for, you'd have known not to go deep on reflog. The diagnostic failure upstream caused the content mismatch downstream.</p>
+        <span class="ref">Malcolm Knowles, <em>The Adult Learner</em> (1973) — andragogy: adults learn best when content is immediately relevant to their situation and goals, not when it's intrinsically interesting to the teacher.</span>
+        <a class="concept-link" href="#concept-andragogy">Understand adult learning</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">What went well — worth keeping</p>
+
+      <div class="card">
+        <span class="badge badge-green">Strength</span>
+        <h3 class="card-title">The morning was good and people did thank you</h3>
+        <p class="card-body">The session wasn't a disaster. People thanked you at the end. Sarah added you on LinkedIn. One delegate came over privately to ask for career advice — that only happens when someone found you credible and approachable. These are real positive signals, not politeness.</p>
+        <p class="card-body">The warmth you brought to the room — ending on a personal note, being genuinely kind — is a real asset. The content mismatch was the problem, not you as a person in that room.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">Strength</span>
+        <h3 class="card-title">Your technical depth is genuinely valuable</h3>
+        <p class="card-body">Knowing reflog, detached head, git internals — that's real expertise. The problem wasn't having it, it was deploying it without checking if it was wanted. The same knowledge, used at the right moment with the right room, is a significant differentiator from a trainer who just reads slides.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-needs-diagnosis">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Needs diagnosis — the first 30 minutes are everything</h3>
+        <p class="card-body">The single most valuable thing a trainer can do at the start of any session is find out what the room actually needs — not what the course outline says, not what TKA told them to cover, but what these specific people in this specific room are trying to solve.</p>
+        <p class="card-body">This requires moving beyond fun facts and background questions to direct, specific questions about goals and context. Done well, it takes 10–15 minutes and changes everything that follows.</p>
+        <table class="data-table">
+          <thead><tr><th>Weak opening questions</th><th class="col-good">Strong opening questions</th></tr></thead>
+          <tbody>
+            <tr><td>"Tell me a fun fact about yourself"</td><td class="col-good">"What's the one thing you'd love to leave today knowing?"</td></tr>
+            <tr><td>"What's your background?"</td><td class="col-good">"What's your biggest frustration with git right now?"</td></tr>
+            <tr><td>"How much do you know about git?"</td><td class="col-good">"What does your team actually use git for day to day?"</td></tr>
+            <tr><td>"Any questions before we start?"</td><td class="col-good">"What would make today feel like time well spent?"</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">The answers to these questions let you make real-time decisions about depth, pace, and which content to prioritise. They also signal to the room that this is a session designed around them — which immediately improves engagement.</p>
+        <span class="ref">Rob Fitzpatrick, <em>The Mom Test</em> (2013) — asking questions that surface genuine needs rather than confirming assumptions. Also Donald Kirkpatrick, <em>Evaluating Training Programs</em> (1994) — the importance of learning objectives aligned to actual learner needs.</span>
+      </div>
+
+      <div class="card card-concept" id="concept-trainer-authority">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Trainer authority — why the room needs you to own it</h3>
+        <p class="card-body">When you say "I'm just a dev," you're trying to be humble. What the room hears is "the person running this session isn't confident they should be here." That creates anxiety — not warmth. Adults in a training room need to believe the trainer is the right person to guide them. Undermining that belief, even gently, makes them feel unsafe.</p>
+        <p class="card-body">Authority in a training context isn't arrogance. It's clarity. "I'm going to guide you through this" is not a claim to know everything — it's a commitment to be their navigator for the day. You can be humble about your limits without undermining your right to lead the session.</p>
+        <table class="data-table">
+          <thead><tr><th>Undermining authority</th><th class="col-good">Owning authority with humility</th></tr></thead>
+          <tbody>
+            <tr><td>"I'm just a dev doing this course"</td><td class="col-good">"I've used git daily for years — let's dig in"</td></tr>
+            <tr><td>"Some of you might know more than me"</td><td class="col-good">"Great question — I want to hear from the room on that"</td></tr>
+            <tr><td>"I'm not sure about ADO specifically"</td><td class="col-good">"ADO is newer to me — let's work through this together"</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">The third example is key — "let's work through this together" is honest about your limits without surrendering leadership. It actually increases trust because it's genuine.</p>
+        <span class="ref">Amy Cuddy, <em>Presence</em> (2015) — presence and authority in high-stakes situations. Also relates to Pauline Clance &amp; Suzanne Imes, "The Imposter Phenomenon" (1978).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-andragogy">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Andragogy — how adults actually learn</h3>
+        <p class="card-body">Malcolm Knowles coined the term andragogy to distinguish how adults learn from how children learn. The core insight: adults are not empty vessels to fill with knowledge. They come with existing experience, specific goals, and immediate problems they're trying to solve. They learn best when content connects directly to those goals — and disengage when it doesn't.</p>
+        <table class="data-table">
+          <thead><tr><th>Children learning (pedagogy)</th><th class="col-good">Adults learning (andragogy)</th></tr></thead>
+          <tbody>
+            <tr><td>Accept content at face value</td><td class="col-good">Need to know why it's relevant</td></tr>
+            <tr><td>Teacher-directed</td><td class="col-good">Self-directed — want some control</td></tr>
+            <tr><td>Content is the curriculum</td><td class="col-good">Content must solve a real problem</td></tr>
+            <tr><td>Intrinsic curiosity is enough</td><td class="col-good">Immediate applicability is essential</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">Reflog and detached head are fascinating — to you, and to anyone who uses git deeply. But to an Excel user being asked to adopt ADO, they're not immediately applicable. Andragogy says: find out what problem they're trying to solve, then teach the content that solves it. Not the other way around.</p>
+        <span class="ref">Malcolm Knowles, <em>The Adult Learner</em> (1973, updated 2015). Foundational text in adult education theory.</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">What to do differently next time — first half of the day</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Demand a briefing from TKA before every session</strong>Who are the delegates? What's their technical level? What does the client want them to leave with? This is a professional ask, not a difficult one. If TKA won't provide it, email the Sarah/POC contact directly the week before.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Redesign the icebreaker — make it diagnostic</strong>Replace "fun fact" with "what's the one thing you'd love to leave today knowing?" or "what's your biggest frustration with git right now?" Take 10 minutes to actually hear the answers. Let them change what you do next.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Own the room from the first sentence</strong>No "I'm just a dev." You know git deeply. That's enough. Where you're less confident (ADO), say "let's work through this together" — honest but not self-undermining.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Before going deep on any topic — check relevance first</strong>"Before I go into reflog in detail — is that something you'd actually use day to day?" One question. Saves 20 minutes of content that doesn't land.</p></li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — with value generated</p>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Value to you</th>
+              <th>Value to them</th>
+              <th>Effort</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Write up this case study</td>
+              <td class="col-good">High — clarity on patterns, concepts to learn, what to change next time</td>
+              <td>None</td>
+              <td class="col-good">Done</td>
+            </tr>
+            <tr>
+              <td>Email TKA with reflections and suggestions for improving the course briefing process</td>
+              <td class="col-good">Medium — positions you as a professional who improves, opens dialogue about future work</td>
+              <td class="col-good">Medium — genuinely useful feedback if they act on it. Better courses = happier clients</td>
+              <td>Low — one email</td>
+            </tr>
+            <tr>
+              <td>Message Sarah on LinkedIn — send something genuinely useful (resource, pdf, link) related to git/ADO governance</td>
+              <td class="col-good">Medium — relationship deposit, keeps you visible, may lead to more work</td>
+              <td class="col-good">High if relevant — she's young, building her career, a useful resource lands well</td>
+              <td>Low-medium — need to find or make the right resource</td>
+            </tr>
+            <tr>
+              <td>Message Sarah asking if there's anything specific she or the team still need help with</td>
+              <td class="col-good">Medium — could open a paid follow-up or referral</td>
+              <td class="col-good">Medium — gives the team a way to get unresolved questions answered</td>
+              <td>Very low — one message</td>
+            </tr>
+            <tr>
+              <td>The girl who asked for career advice — lesson learnt: always get their email or contact details in the room</td>
+              <td class="col-good">High future value — warm leads who approach you are gold. Never lose them again</td>
+              <td class="col-good">High — they asked for help and didn't get it. Next time they will</td>
+              <td>Zero — just a habit to build</td>
+            </tr>
+            <tr>
+              <td>Build a "end of session" slide — LinkedIn, GitHub, email — shown in last 5 minutes of every course</td>
+              <td class="col-good">High — every session becomes a networking opportunity. Compounds over time</td>
+              <td class="col-good">Low-medium — gives them a way to follow up if they want to</td>
+              <td>Very low — make it once, use forever</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">The girl who asked for help — never lose a warm lead again</h3>
+        <p class="card-body">Someone sought you out after the session. That's the warmest possible signal — she found you credible enough to approach privately and ask for help. Then she didn't add you on LinkedIn and you lost the thread entirely.</p>
+        <p class="card-body">The lesson isn't "get them to add me on LinkedIn." LinkedIn is passive — people forget, get distracted, don't follow through. The lesson is: when someone approaches you for help, you take their contact details. Their email, their number. Don't rely on them to make the next move. You make the next move.</p>
+        <p class="card-body">"Here's my card — and can I grab your email? I'll send you a couple of things that might help." That's it. Thirty seconds. Now you're in control of the follow-up.</p>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015) — inbound interest is the highest quality lead you can get. Never let it leave the room without capturing it.</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Still to explore in a future session</p>
+      <div class="placeholder-card">
+        <strong>Energy management, prep, and the ending</strong>
+        The 5:30am start, post-lunch crash, forgetting the quiz, not leaving contact details — these are real threads worth pulling. To be worked through next session.
+      </div>
+    </section>
+
+  </div>
+</main></body></html>

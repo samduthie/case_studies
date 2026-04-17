@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Case Studies</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4540;
+    --ink-light: #9a9490;
+    --ink-faint: #e8e4de;
+    --page: #faf8f4;
+    --sidebar: #f2efe9;
+    --sidebar-w: 260px;
+    --accent: #c0392b;
+    --teal: #0f6e56;
+    --teal-soft: #e1f5ee;
+    --amber: #854f0b;
+    --amber-soft: #faeeda;
+    --coral: #993c1d;
+    --coral-soft: #faece7;
+    --purple: #3c3489;
+    --purple-soft: #eeedfe;
+    --blue: #185fa5;
+    --blue-soft: #e6f1fb;
+    --green: #3b6d11;
+    --green-soft: #eaf3de;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--sidebar);
+    border-right: 1px solid var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 1.75rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .sidebar-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .sidebar-nav { padding: 1rem 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    padding: 0.5rem 1.25rem 0.35rem;
+    display: block;
+  }
+
+  .nav-section-divider {
+    border: none;
+    border-top: 1px solid var(--ink-faint);
+    margin: 0.75rem 0 0;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: rgba(0,0,0,0.04); }
+
+  .nav-item.active {
+    border-left-color: var(--accent);
+    background: rgba(192,57,43,0.06);
+  }
+
+  .nav-item-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    border: 1.5px solid var(--ink-light);
+    flex-shrink: 0;
+    margin-top: 5px;
+    transition: all 0.15s;
+  }
+
+  .nav-item-dot.dot-solution {
+    border-radius: 2px;
+    transform: rotate(45deg);
+    border-color: var(--amber);
+  }
+
+  .nav-item.active .nav-item-dot { background: var(--accent); border-color: var(--accent); }
+  .nav-item.active .nav-item-dot.dot-solution { background: var(--amber); border-color: var(--amber); }
+
+  .nav-item-text { flex: 1; }
+  .nav-item-title { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 1px; }
+  .nav-item-meta  { font-size: 11px; color: var(--ink-light); }
+
+  .nav-add {
+    margin: 0.5rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--ink-faint);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-light);
+    transition: all 0.15s;
+    background: none;
+    width: calc(100% - 2.5rem);
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .nav-add:hover { border-color: var(--ink-light); color: var(--ink-mid); }
+  .nav-add-icon { font-size: 15px; line-height: 1; }
+
+  /* CONTENT */
+  .content { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: none; }
+  .content.active { display: block; }
+
+  /* PAGE TYPE BADGE */
+  .page-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+  .type-case     { background: var(--coral-soft); color: var(--coral); }
+  .type-solution { background: var(--amber-soft); color: var(--amber); }
+
+  /* HEADER */
+  .cs-header {
+    border-bottom: 1px solid var(--ink-faint);
+    padding: 2.5rem 3rem 2rem;
+  }
+
+  .cs-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .cs-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .abw {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ink-faint);
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .abw-cell { background: white; padding: 0.85rem 1rem; }
+  .abw-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.3rem; }
+  .abw-text  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; }
+
+  /* BODY */
+  .cs-body { padding: 2.5rem 3rem 5rem; max-width: 900px; }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .card-concept { border-left: 3px solid var(--blue); scroll-margin-top: 2rem; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+  .badge-teal   { background: var(--teal-soft);   color: var(--teal); }
+  .badge-coral  { background: var(--coral-soft);  color: var(--coral); }
+  .badge-amber  { background: var(--amber-soft);  color: var(--amber); }
+  .badge-blue   { background: var(--blue-soft);   color: var(--blue); }
+  .badge-green  { background: var(--green-soft);  color: var(--green); }
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .card-body { font-size: 14px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 0.6rem; }
+
+  .ref {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+    border-left: 2px solid var(--ink-faint);
+    padding-left: 0.75rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+
+  .ref em { font-style: normal; text-decoration: underline; text-decoration-color: var(--ink-faint); }
+
+  .concept-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    border: 1px solid #cde2f5;
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: background 0.15s;
+  }
+
+  .concept-link:hover { background: #cde2f5; }
+  .concept-link::before { content: "→"; font-size: 11px; }
+
+  /* FUNNEL */
+  .funnel { margin: 1rem 0; display: flex; flex-direction: column; gap: 4px; }
+
+  .funnel-stage {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .funnel-stage-label { font-weight: 500; min-width: 155px; color: var(--ink); }
+  .funnel-stage-desc  { color: var(--ink-mid); font-size: 12px; line-height: 1.4; flex: 1; }
+  .funnel-stage.f1 { background: #f0f7ff; border-color: #cde2f5; }
+  .funnel-stage.f2 { background: #e8f4ef; border-color: #b8dece; }
+  .funnel-stage.f3 { background: #fdf3e3; border-color: #f0d8a8; }
+  .funnel-stage.f4 { background: #fdecea; border-color: #f5c4bb; }
+  .funnel-stage.f5 { background: #f0ebe8; border-color: #ddd5ce; }
+  .funnel-stage.highlighted { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .funnel-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: white;
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* TABLES */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.75rem 0; }
+  .data-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); padding: 0 0.75rem 0.5rem; border-bottom: 1px solid var(--ink-faint); }
+  .data-table td { padding: 0.5rem 0.75rem; color: var(--ink-mid); border-bottom: 1px solid var(--ink-faint); vertical-align: top; line-height: 1.5; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td:first-child { font-weight: 500; color: var(--ink); }
+  .col-bad  { color: var(--accent) !important; }
+  .col-good { color: var(--teal) !important; }
+
+  /* PIPELINE */
+  .pipeline { display: flex; flex-direction: column; gap: 4px; margin: 0.75rem 0; }
+
+  .pipeline-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .pipeline-label { font-weight: 500; min-width: 130px; color: var(--ink); }
+  .pipeline-desc  { color: var(--ink-mid); font-size: 12px; flex: 1; }
+  .pipeline-tag   { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .p-live    { background: #e8f4ef; border-color: #b8dece; }
+  .p-waiting { background: #fdf3e3; border-color: #f0d8a8; }
+  .p-ice     { background: #f0f7ff; border-color: #cde2f5; }
+  .tag-live    { background: var(--teal);   color: white; }
+  .tag-waiting { background: var(--amber);  color: white; }
+  .tag-ice     { background: var(--blue);   color: white; }
+
+  /* SOLUTION TRACKS */
+  .track { border: 1px solid var(--ink-faint); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+
+  .track-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .track-header.track-urgent { background: #fdecea; }
+  .track-header.track-mid    { background: #fdf3e3; }
+  .track-header.track-supp   { background: #f0ebe8; }
+
+  .track-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 600; color: var(--ink); flex: 1; }
+
+  .track-deadline {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .track-urgent .track-deadline { background: var(--accent); color: white; }
+  .track-mid    .track-deadline { background: var(--amber);  color: white; }
+  .track-supp   .track-deadline { background: var(--ink-light); color: white; }
+
+  .track-body { background: white; padding: 1.25rem 1.5rem; }
+
+  .solution-option {
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .solution-option.opt-strong { border-color: #b8dece; background: #f4fbf8; }
+  .solution-option.opt-mid    { border-color: #f0d8a8; background: #fffdf5; }
+  .solution-option.opt-weak   { background: white; }
+
+  .opt-icon  { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .opt-body  { flex: 1; }
+  .opt-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .opt-desc  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; margin-bottom: 0.4rem; }
+  .opt-meta  { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .opt-tag { font-size: 11px; padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+  .tag-speed  { background: var(--blue-soft);  color: var(--blue); }
+  .tag-amount { background: var(--green-soft); color: var(--green); }
+  .tag-effort { background: var(--amber-soft); color: var(--amber); }
+  .tag-risk   { background: var(--coral-soft); color: var(--coral); }
+
+  /* STEPS */
+  .steps-list { list-style: none; }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .step-text { font-size: 14px; color: var(--ink-mid); line-height: 1.6; }
+  .step-text strong { font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.1rem; }
+
+  /* READING LIST */
+  .reading-list { background: var(--ink); color: white; border-radius: 6px; padding: 1.5rem 1.75rem; margin-top: 1.5rem; }
+  .reading-list-title { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+  .reading-list ol { list-style: none; counter-reset: book; }
+  .reading-list li { counter-increment: book; display: flex; gap: 0.75rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.75); }
+  .reading-list li:last-child { border-bottom: none; }
+  .reading-list li::before { content: counter(book); font-size: 11px; color: rgba(255,255,255,0.3); min-width: 14px; flex-shrink: 0; }
+  .reading-list li em { font-style: normal; color: white; font-weight: 500; }
+
+  /* PLACEHOLDER */
+  .placeholder-card { border: 2px dashed var(--ink-faint); border-radius: 6px; padding: 2rem; text-align: center; color: var(--ink-light); font-size: 14px; line-height: 1.6; }
+  .placeholder-card strong { display: block; color: var(--ink-mid); margin-bottom: 0.25rem; font-weight: 500; }
+
+  .divider { border: none; border-top: 1px solid var(--ink-faint); margin: 2.5rem 0; }
+
+  /* MOBILE */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem; left: 1rem;
+    z-index: 200;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 700px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+    .sidebar.open { transform: translateX(0); }
+    .content { margin-left: 0; }
+    .cs-header, .cs-body { padding: 2rem 1.25rem; }
+    .abw { grid-template-columns: 1fr; }
+    .mobile-nav-toggle { display: block; }
+    .cs-header { padding-top: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<button class="mobile-nav-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ Menu</button>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <p class="sidebar-eyebrow">Sam Duthie</p>
+    <h1 class="sidebar-title">Personal Case Studies</h1>
+  </div>
+
+  <div class="sidebar-nav">
+    <span class="nav-section-label">Case studies</span>
+
+    <a class="nav-item active" href="#" onclick="return showPage('linkedin', this)">
+      <div class="nav-item-dot"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">LinkedIn outreach</div>
+        <div class="nav-item-meta">Swimmer · Apr 2026</div>
+      </div>
+    </a>
+
+    <a class="nav-item" href="#" onclick="return showPage('ray', this)">
+      <div class="nav-item-dot"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">Ray — website quote</div>
+        <div class="nav-item-meta">Attunely · Mar 2026</div>
+      </div>
+    </a>
+
+    <a class="nav-item" href="#" onclick="return showPage('tka-course', this)">
+      <div class="nav-item-dot"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">NESO training day</div>
+        <div class="nav-item-meta">TKA · Apr 2026</div>
+      </div>
+    </a>
+
+    <button class="nav-add" onclick="alert('Start a new case study conversation with Claude, then add it here.')">
+      <span class="nav-add-icon">+</span> Add case study
+    </button>
+
+    <hr class="nav-section-divider">
+    <span class="nav-section-label" style="margin-top:0.5rem;">Solutions</span>
+
+    <a class="nav-item" href="#" onclick="return showPage('income-short', this)">
+      <div class="nav-item-dot dot-solution"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">Income — short term</div>
+        <div class="nav-item-meta">£200–400 by Tuesday</div>
+      </div>
+    </a>
+
+    <a class="nav-item" href="#" onclick="return showPage('income-long', this)">
+      <div class="nav-item-dot dot-solution"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">Income — long term</div>
+        <div class="nav-item-meta">£1,000–1,500/month</div>
+      </div>
+    </a>
+
+    <a class="nav-item" href="#" onclick="return showPage('tka-invoice', this)">
+      <div class="nav-item-dot dot-solution"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">TKA — invoice question</div>
+        <div class="nav-item-meta">Relationship management · Apr 2026</div>
+      </div>
+    </a>
+
+    <a class="nav-item" href="#" onclick="return showPage('abi', this)">
+      <div class="nav-item-dot dot-solution"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">Abi — warm relationship</div>
+        <div class="nav-item-meta">LinkedIn · Apr 2026</div>
+      </div>
+    </a>
+
+    <button class="nav-add" onclick="alert('Work through a new problem with Claude, then add it here.')">
+      <span class="nav-add-icon">+</span> Add solution
+    </button>
+
+    <hr class="nav-section-divider">
+    <span class="nav-section-label" style="margin-top:0.5rem;">Reference</span>
+
+    <a class="nav-item" href="#" onclick="return showPage('prompts', this)">
+      <div class="nav-item-dot" style="border-radius:2px;border-color:var(--purple);"></div>
+      <div class="nav-item-text">
+        <div class="nav-item-title">Prompt library</div>
+        <div class="nav-item-meta">Copy &amp; paste to start a session</div>
+      </div>
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     PAGE: LinkedIn outreach
+════════════════════════════════════ -->
+<main class="content active" id="page-linkedin">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Case study · Swimmer · April 2026</p>
+    <span class="page-type-badge type-case">Case study</span>
+    <h2 class="cs-title">LinkedIn cold outreach — getting ghosted</h2>
+    <div class="abw">
+      <div class="abw-cell">
+        <p class="abw-label">Action taken</p>
+        <p class="abw-text">Sent LinkedIn messages to PMs and POs asking for a demo of Swimmer, an AI kanban board</p>
+      </div>
+      <div class="abw-cell">
+        <p class="abw-label">Behaviour wanted</p>
+        <p class="abw-text">Any response — even "thanks but I'm busy." Ideally: "I'd love to help, let me know when"</p>
+      </div>
+      <div class="abw-cell">
+        <p class="abw-label">What happened</p>
+        <p class="abw-text">Complete silence. One warm contact (Cassie) went cold mid-conversation after a pivot to pitch</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <section class="section">
+      <p class="section-label">Conceptual tools to learn</p>
+
+      <div class="card">
+        <span class="badge badge-purple">Sales framework</span>
+        <h3 class="card-title">WIIFM — What's in it for me?</h3>
+        <p class="card-body">Every message must answer this from the recipient's perspective first. Not your story, not your features — their pain, their gain. If you can't answer it before you write, don't write yet.</p>
+        <span class="ref">Coined by Zig Ziglar, popularised by Brian Tracy. Core concept in Dale Carnegie's <em>How to Win Friends and Influence People</em> (1936)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">Sales framework</span>
+        <h3 class="card-title">PAS — Problem, agitate, solve</h3>
+        <p class="card-body">Open by naming their pain specifically, briefly intensify why it matters, then tease your solution. End with one tiny ask. Your messages did the opposite — solution first, big ask last.</p>
+        <span class="ref">Dan Kennedy, <em>The Ultimate Sales Letter</em> (1990). Called PAS "the most reliable sales formula ever invented."</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">Sales framework</span>
+        <h3 class="card-title">The one-ask rule</h3>
+        <p class="card-body">Cold outreach should contain exactly one ask — the smallest possible. Coffee is ask #5. A 2-minute Loom is ask #1. The bigger the ask, the more trust required — and cold contacts have given you none yet.</p>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). Also Aaron Ross &amp; Marylou Tyler, <em>Predictable Revenue</em> (2011)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Product</span>
+        <h3 class="card-title">ICP — Ideal customer profile</h3>
+        <p class="card-body">Define exactly who your buyer is before messaging anyone — not just their job title, but their day, their pain, and their ability to say yes. Job title alone is the weakest possible targeting.</p>
+        <span class="ref">Geoffrey Moore, <em>Crossing the Chasm</em> (1991) — foundational text on targeting early adopters in B2B tech</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Product</span>
+        <h3 class="card-title">Value proposition — from X to Y</h3>
+        <p class="card-body">Features describe what your product does. A value proposition describes what changes for the customer. "AI-powered kanban" is a feature. "Gets your team from 3 hours of Jira grooming to 20 minutes" is a value proposition.</p>
+        <span class="ref">Geoffrey Moore, <em>Crossing the Chasm</em>; Steve Blank's "We help X do Y by doing Z" from <em>The Startup Owner's Manual</em> (2012)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Product</span>
+        <h3 class="card-title">Customer discovery — The Mom Test</h3>
+        <p class="card-body">Surface real pain before you pitch anything. Ask about behaviour and past experience, never hypothetical future intent. "Would you use this?" is meaningless. "How do you handle this today?" is not.</p>
+        <span class="ref">Rob Fitzpatrick, <em>The Mom Test</em> (2013). Taught at Harvard, MIT, UCL.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">Legitimacy vs connection signals</h3>
+        <p class="card-body">"I'm local" tells someone you're real. It doesn't create warmth or obligation. Legitimacy signals are different from connection signals (I paid attention to you specifically). You were using one to do the job of the other.</p>
+        <span class="ref">Robert Cialdini, <em>Influence: The Psychology of Persuasion</em> (1984)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">The curiosity gap</h3>
+        <p class="card-body">The most effective cold messages explain just enough to make the reader want to know more. Front-loading everything removes the reason to reply. Leave a gap. Let them close it.</p>
+        <span class="ref">George Loewenstein, "Psychology of Curiosity" (1994) — information gap theory.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">Contact temperature — warm, lukewarm, cold</h3>
+        <p class="card-body">Each contact type requires a different strategy. Warm contacts need rekindling before any ask. Cold contacts need pure relevance from word one. Mixing strategies is where your messages broke down.</p>
+        <span class="ref">Aaron Ross &amp; Marylou Tyler, <em>Predictable Revenue</em> (2011). Also Jeb Blount, <em>Fanatical Prospecting</em> (2015).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Psychology — what was really happening</p>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Rapport as currency — ethical vs unethical</h3>
+        <p class="card-body">Building warmth in order to spend it on an ask feels manipulative when spotted. The Cassie conversation collapsed the moment she reread it through this lens. Genuine rapport has no immediate agenda attached.</p>
+        <span class="ref">Dale Carnegie, <em>How to Win Friends and Influence People</em> (1936).</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">False validation seeking</h3>
+        <p class="card-body">Founders unconsciously design feedback loops that protect them from honest signal. Coffee asks and demo offers make it easier for people to be kind than honest. Positive response feels good but teaches you nothing.</p>
+        <span class="ref">Rob Fitzpatrick, <em>The Mom Test</em> (2013). Also Eric Ries, <em>The Lean Startup</em> (2011).</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Strangers are emotionally safer than people you know</h3>
+        <p class="card-body">Cold outreach rejection is low-stakes. Rejection from someone whose opinion matters lands closer to "maybe my thing isn't good." This makes cold outreach feel productive while avoiding the honest feedback that actually moves things forward.</p>
+        <span class="ref">Brené Brown, <em>Daring Greatly</em> (2012). Also implicit in Fitzpatrick's <em>The Mom Test</em>.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Product as identity — the validation trap</h3>
+        <p class="card-body">When Swimmer feels like an expression of you, feedback on Swimmer feels like feedback on you. Reframe: Swimmer is a hypothesis, not a verdict on your worth.</p>
+        <span class="ref">Carol Dweck, <em>Mindset</em> (2006). Also Steve Blank, <em>The Startup Owner's Manual</em>.</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Analysis of your approaches</p>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">You were doing mid-funnel sales at pre-funnel stage</h3>
+        <p class="card-body">Coffee asks and demo offers are mid-funnel behaviour. You haven't yet established that Swimmer solves a real problem for real people. The outreach was premature — not because the messages were badly written, but because the foundation wasn't there yet.</p>
+        <span class="ref">Steve Blank, <em>Four Steps to the Epiphany</em> (2005).</span>
+        <a class="concept-link" href="#concept-funnel">Understand the sales funnel</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">You led with your story instead of their pain</h3>
+        <p class="card-body">Your origin story is genuinely interesting. But to a stranger it answers the wrong question first. They're not asking who built this. They're asking why they should read the next sentence.</p>
+        <span class="ref">Donald Miller, <em>Building a StoryBrand</em> (2017): the customer is the hero, not the founder.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Messages tried to do too many jobs at once</h3>
+        <p class="card-body">Each message simultaneously introduced you, pitched the product, explained the tech, justified your motivation, lowered the stakes, and asked for a meeting. Too much cognitive load. One message, one job.</p>
+        <span class="ref">George Miller, "The Magical Number Seven" (1956). Applied to sales by Jeb Blount in <em>Fanatical Prospecting</em>.</span>
+        <a class="concept-link" href="#concept-message-arch">Understand message architecture</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Personalisation was categorical, not specific</h3>
+        <p class="card-body">"I've been following Yozu's work" without anything specific signals you did the minimum. Specific signals — a post they made, a problem they described publicly — create genuine felt connection.</p>
+        <span class="ref">Robert Cialdini, <em>Influence</em> (1984).</span>
+        <a class="concept-link" href="#concept-research-intent">Understand research intent</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">The Cassie pivot was the clearest mistake</h3>
+        <p class="card-body">You had genuine warmth, she was engaged — then "so, my background is in software engineering..." collapsed it instantly. The pivot made the whole prior conversation feel like a setup.</p>
+        <span class="ref">Dale Carnegie, <em>How to Win Friends and Influence People</em> (1936).</span>
+        <a class="concept-link" href="#concept-context-collapse">Understand context collapse</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-funnel">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">The sales funnel — and where you actually were</h3>
+        <p class="card-body">A sales funnel describes the stages a potential customer moves through from first awareness to paying customer. Jumping stages is one of the most common early founder mistakes.</p>
+        <div class="funnel">
+          <div class="funnel-stage f1"><span class="funnel-stage-label">1. Problem exists</span><span class="funnel-stage-desc">The customer has a pain but may not have named it. Your job: find people who feel it.</span></div>
+          <div class="funnel-stage f2 highlighted"><span class="funnel-stage-label">2. Discovery</span><span class="funnel-stage-desc">Talk to potential customers about their pain — without pitching. The Mom Test lives here.</span><span class="funnel-tag">You should be here</span></div>
+          <div class="funnel-stage f3"><span class="funnel-stage-label">3. Validation</span><span class="funnel-stage-desc">Pain confirmed. You show an early version and watch honest reactions.</span></div>
+          <div class="funnel-stage f4 highlighted"><span class="funnel-stage-label">4. Outreach &amp; demo</span><span class="funnel-stage-desc">You approach qualified leads with a pitch and demo. Coffee meetings live here.</span><span class="funnel-tag">You were acting here</span></div>
+          <div class="funnel-stage f5"><span class="funnel-stage-label">5. Close</span><span class="funnel-stage-desc">The customer becomes a paying user. Proposals, pricing, contracts.</span></div>
+        </div>
+        <p class="card-body">You were asking strangers to trust a product whose value you hadn't yet confirmed to yourself.</p>
+        <span class="ref">Steve Blank, <em>Four Steps to the Epiphany</em> (2005). Also Geoffrey Moore, <em>Crossing the Chasm</em> (1991).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-message-arch">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Message architecture — one message, one job</h3>
+        <p class="card-body">Every piece of outreach should accomplish exactly one thing. When a reader encounters multiple asks in one message, their brain does the easiest thing: nothing.</p>
+        <table class="data-table">
+          <thead><tr><th>Job</th><th class="col-bad">Your messages</th><th class="col-good">One job approach</th></tr></thead>
+          <tbody>
+            <tr><td>Introduce yourself</td><td class="col-bad">✓ included</td><td class="col-good">Message 1 only</td></tr>
+            <tr><td>Name their pain</td><td class="col-bad">✓ included</td><td class="col-good">Message 1 only</td></tr>
+            <tr><td>Explain the product</td><td class="col-bad">✓ included</td><td class="col-good">Message 2, after reply</td></tr>
+            <tr><td>Justify your backstory</td><td class="col-bad">✓ included</td><td class="col-good">Only if asked</td></tr>
+            <tr><td>Ask for a meeting</td><td class="col-bad">✓ included</td><td class="col-good">Tiny ask only</td></tr>
+          </tbody>
+        </table>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). George Miller, "The Magical Number Seven" (1956).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-context-collapse">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Context collapse — why the Cassie pivot felt like a betrayal</h3>
+        <p class="card-body">Context collapse is the moment when someone realises a conversation they thought was one thing was actually another. Cassie thought she was having a warm catch-up. The moment you pivoted to pitch, she retroactively reread the entire conversation — and everything that felt genuine suddenly felt like setup.</p>
+        <p class="card-body">The fix isn't to hide your intentions better. It's to genuinely separate the two conversations. Reconnect with no agenda. Let it breathe. Then days later mention what you're working on naturally, as part of who you are — not as a gear-shift.</p>
+        <span class="ref">danah boyd, <em>It's Complicated: The Social Lives of Networked Teens</em> (2014) — coined context collapse in social media theory.</span>
+      </div>
+
+      <div class="card card-concept" id="concept-research-intent">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Research intent — mining vs curiosity</h3>
+        <p class="card-body">When you scanned profiles looking for a hook, you were asking "what can I use?" — starting from your need and working backwards. That produces generic, categorical observations because you're looking for confirmation rather than understanding.</p>
+        <p class="card-body">Genuine research starts from "why is this specific person the right person?" — asked before you open their profile. In journalism this is called having a line of inquiry rather than a conclusion to confirm.</p>
+        <span class="ref">Carl Bernstein &amp; Bob Woodward, <em>All the President's Men</em> (1974) as a model of inquiry-led investigation. Also Rob Fitzpatrick, <em>The Mom Test</em> (2013).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — in order</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Read The Mom Test — Rob Fitzpatrick (2013)</strong>Short, practical, directly addresses where you are. Changes how you have every conversation about Swimmer.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Find one person you know who uses Jira or a kanban tool</strong>Not a demo. Ten minutes of questions about their pain. No mention of Swimmer.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Start showing up on LinkedIn</strong>Comment on posts from PMs complaining about Jira. Not to sell — to exist as someone who understands the problem.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Rewrite your value proposition</strong>Use Steve Blank's formula: "We help [X] do [Y] by doing [Z]." Features come after.</p></li>
+        <li class="step"><div class="step-num">5</div><p class="step-text"><strong>When you do outreach again — one ask, smallest possible</strong>A Loom, not a coffee. Relevance, not warmth. Their pain, not your story.</p></li>
+      </ul>
+      <div class="reading-list">
+        <p class="reading-list-title">Reading list</p>
+        <ol>
+          <li><em>The Mom Test</em> — Rob Fitzpatrick (2013)</li>
+          <li><em>The Ultimate Sales Letter</em> — Dan Kennedy (1990)</li>
+          <li><em>Crossing the Chasm</em> — Geoffrey Moore (1991)</li>
+          <li><em>How to Win Friends and Influence People</em> — Dale Carnegie (1936)</li>
+          <li><em>Building a StoryBrand</em> — Donald Miller (2017)</li>
+          <li><em>Fanatical Prospecting</em> — Jeb Blount (2015)</li>
+          <li><em>Influence: The Psychology of Persuasion</em> — Robert Cialdini (1984)</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     PAGE: Ray
+════════════════════════════════════ -->
+<main class="content" id="page-ray">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Case study · Attunely · March 2026</p>
+    <span class="page-type-badge type-case">Case study</span>
+    <h2 class="cs-title">Ray Mitchell — website quote that stalled</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Action taken</p><p class="abw-text">Cold called Ray, had a warm conversation, sent a multi-option quote including a £2,750 EAP website</p></div>
+      <div class="abw-cell"><p class="abw-label">Behaviour wanted</p><p class="abw-text">A yes to one of the options. At minimum a clear conversation about next steps</p></div>
+      <div class="abw-cell"><p class="abw-label">What happened</p><p class="abw-text">Ray agreed to a £250 migration in May but didn't reply to a follow-up email proposing a date</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <section class="section">
+      <p class="section-label">What the emails actually showed</p>
+
+      <div class="card">
+        <span class="badge badge-green">Reframe</span>
+        <h3 class="card-title">You have more live pipeline than you thought</h3>
+        <p class="card-body">Ray didn't say no. He said yes to the £250 migration and gave a genuine reason for deferring the EAP — a contract lock-in, not a rejection. These are two completely different signals that got collapsed into one feeling of "lost lead."</p>
+        <p class="card-body">The follow-up email went unanswered not because Ray lost interest — but because a logistical email after a warm phone call is the wrong medium for someone who responds to conversation.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">The follow-up medium didn't match the relationship</h3>
+        <p class="card-body">Ray told you who he was in the first conversation — someone who liked a chat. Your follow-up was a short logistical email. For Ray specifically, that felt transactional and easy to defer. A second call would have closed the May date in five minutes.</p>
+        <span class="ref">Medium matching principle — Jeb Blount, <em>Fanatical Prospecting</em> (2015).</span>
+        <a class="concept-link" href="#concept-medium-matching">Understand medium matching</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">The quote presented too much at once</h3>
+        <p class="card-body">One email contained three completely different offers at three completely different price points. Ray had to decide between a migration, a new website, and an enterprise EAP platform simultaneously. The likely result: filed to think about later, and later never came.</p>
+        <span class="ref">Barry Schwartz, <em>The Paradox of Choice</em> (2004). Dan Ariely, <em>Predictably Irrational</em> (2008).</span>
+        <a class="concept-link" href="#concept-pricing-arch">Understand pricing architecture</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Misreading "not the right time" as a no</h3>
+        <p class="card-body">Your mental model was binary — either someone buys or they don't. Ray gave you a qualified maybe with a time dimension on the EAP, and a clear yes on the migration. Both got filed as "didn't buy" and the lead went cold in your mind before it had actually gone cold in reality.</p>
+        <span class="ref">Aaron Ross &amp; Marylou Tyler, <em>Predictable Revenue</em> (2011).</span>
+        <a class="concept-link" href="#concept-pipeline">Understand pipeline qualification</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Fear of follow-up — pestering vs persistence</h3>
+        <p class="card-body">The fear of calling Ray back was framed as "I don't want to pester him." But pestering is following up when someone has said no. Persistence is following up when someone has said yes but the conversation has drifted. Ray said yes to the migration.</p>
+        <p class="card-body">The deeper pattern: the fear isn't really about Ray. It's about being seen as needing something from someone.</p>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). Brené Brown, <em>Daring Greatly</em> (2012).</span>
+        <a class="concept-link" href="#concept-persistence">Understand pestering vs persistence</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Pipeline status — Ray</p>
+      <div class="card">
+        <div class="pipeline">
+          <div class="pipeline-item p-live"><span class="pipeline-label">£250 migration</span><span class="pipeline-desc">Agreed in principle. May is target. Needs a call to lock in a date.</span><span class="pipeline-tag tag-live">Live — call this week</span></div>
+          <div class="pipeline-item p-ice"><span class="pipeline-label">EAP website £2,750</span><span class="pipeline-desc">Contractually locked in. Genuine reason. Reopen December 2026.</span><span class="pipeline-tag tag-ice">On ice — Dec 2026</span></div>
+          <div class="pipeline-item p-waiting"><span class="pipeline-label">£399 new website</span><span class="pipeline-desc">Not mentioned in reply. May surface after migration.</span><span class="pipeline-tag tag-waiting">Unclear — revisit after May</span></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-medium-matching">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Medium matching — channel to relationship</h3>
+        <p class="card-body">Every relationship has a natural medium — the channel where it feels most comfortable. Getting the medium wrong can actively damage the relationship by making a warm interaction feel cold.</p>
+        <table class="data-table">
+          <thead><tr><th>Relationship type</th><th>Natural medium</th><th>Wrong medium</th></tr></thead>
+          <tbody>
+            <tr><td>Warm, conversational (Ray)</td><td class="col-good">Phone call</td><td class="col-bad">Short logistical email</td></tr>
+            <tr><td>Busy executive, email-first</td><td class="col-good">Concise email</td><td class="col-bad">Unscheduled call</td></tr>
+            <tr><td>LinkedIn connection</td><td class="col-good">LinkedIn DM → email</td><td class="col-bad">Immediate phone call</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">The signal for the right medium is usually in the first interaction. Ray chatted on the phone for a while — that told you he's a phone person. Using that information is good selling, not pestering.</p>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). Marshall McLuhan, "the medium is the message" (1964).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-pricing-arch">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Pricing architecture — how options affect decisions</h3>
+        <p class="card-body">Too many options at very different price points leads to decision paralysis. Lead with the one most relevant to their immediate situation, close that, and surface larger conversations once trust is established.</p>
+        <table class="data-table">
+          <thead><tr><th>Approach</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>Three options at once</td><td class="col-bad">Paralysis — easy to defer</td></tr>
+            <tr><td>Lead with right fit, mention others exist</td><td class="col-good">Clear decision, upsell path open later</td></tr>
+            <tr><td>Anchor high, offer lower</td><td class="col-good">Makes mid option feel like a deal</td></tr>
+          </tbody>
+        </table>
+        <span class="ref">Barry Schwartz, <em>The Paradox of Choice</em> (2004). Dan Ariely, <em>Predictably Irrational</em> (2008). Neil Rackham, <em>SPIN Selling</em> (1988).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-pipeline">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Pipeline qualification — no vs not yet vs yes-drifting</h3>
+        <p class="card-body">Real pipeline has at least three distinct states that require completely different responses.</p>
+        <table class="data-table">
+          <thead><tr><th>Status</th><th>What it sounds like</th><th>Right response</th></tr></thead>
+          <tbody>
+            <tr><td>Hard no</td><td>"We're not interested"</td><td class="col-good">Close the loop, move on</td></tr>
+            <tr><td>Not yet</td><td>"Tied into a contract for 9 months"</td><td class="col-good">Calendar reminder, warm reopen later</td></tr>
+            <tr><td>Yes, drifting</td><td>"I'll be ready in May" — then silence</td><td class="col-good">Follow up immediately</td></tr>
+            <tr><td>Soft maybe</td><td>"Let me think about it"</td><td class="col-good">Ask what would make it a yes</td></tr>
+          </tbody>
+        </table>
+        <span class="ref">Aaron Ross &amp; Marylou Tyler, <em>Predictable Revenue</em> (2011). Neil Rackham, <em>SPIN Selling</em> (1988).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-persistence">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Pestering vs persistence — a crucial distinction</h3>
+        <p class="card-body">Pestering is following up when someone has clearly said no. Persistence is following up when there's a genuine open thread — an agreed next step, a stated future intention.</p>
+        <table class="data-table">
+          <thead><tr><th></th><th>Pestering</th><th>Persistence</th></tr></thead>
+          <tbody>
+            <tr><td>Based on</td><td class="col-bad">Your need to close</td><td class="col-good">An open thread they left</td></tr>
+            <tr><td>Feels like</td><td class="col-bad">Pressure</td><td class="col-good">Professionalism</td></tr>
+            <tr><td>Example</td><td class="col-bad">Chasing after a clear no</td><td class="col-good">Calling Ray after he said "May"</td></tr>
+          </tbody>
+        </table>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). Brené Brown, <em>Daring Greatly</em> (2012).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — Ray</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Call Ray this week — don't email again</strong>Re-establish warmly, reference the May migration, lock in a date on the call.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Set a calendar reminder for December 2026 — EAP reopen</strong>Ray gave you an exact timeframe. A warm "just checking in as your contract was up around now" will land well.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Deliver the migration well — it's the foundation</strong>The £250 job is your chance to build real trust. The £399 and £2,750 conversations become much easier after that.</p></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     PAGE: Income — short term
+════════════════════════════════════ -->
+<main class="content" id="page-income-short">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Solution · Personal finance · April 2026</p>
+    <span class="page-type-badge type-solution">Solution</span>
+    <h2 class="cs-title">Income — short term</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Current position</p><p class="abw-text">~£500–600/month income support. Holiday coming up. Need £200–400 by Tuesday</p></div>
+      <div class="abw-cell"><p class="abw-label">Where I need to be</p><p class="abw-text">£200–400 in hand before Tuesday to cover the holiday</p></div>
+      <div class="abw-cell"><p class="abw-label">Time available</p><p class="abw-text">4 days (Friday → Tuesday)</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <section class="section">
+      <p class="section-label">Solution tracks</p>
+
+      <div class="track">
+        <div class="track-header track-urgent">
+          <span class="track-title">MTG cards — Facebook groups</span>
+          <span class="track-deadline">Best bet for Tuesday</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">You have £2–3k of cards, organised and sleeved. Facebook MTG buy/sell groups move fast — local collection means cash in hand same or next day. List your top 10–15 most valuable cards today at 5–10% below Cardmarket price to attract fast buyers.</p>
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">📋</div>
+            <div class="opt-body">
+              <p class="opt-title">List top cards on Facebook MTG groups today</p>
+              <p class="opt-desc">UK MTG Trading, local Liverpool groups. First serious offer that gets you to £200+ — take it.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Today</span>
+                <span class="opt-tag tag-amount">£150–300 realistic</span>
+                <span class="opt-tag tag-effort">Low effort</span>
+              </div>
+            </div>
+          </div>
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">🃏</div>
+            <div class="opt-body">
+              <p class="opt-title">List full collection on Cardmarket simultaneously</p>
+              <p class="opt-desc">Won't hit Tuesday (5–7 day payment) but funds next week. Do this in parallel — same effort, different timeline.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Today — pays next week</span>
+                <span class="opt-tag tag-amount">£200–600+ over time</span>
+                <span class="opt-tag tag-effort">Medium effort</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-header track-mid">
+          <span class="track-title">TKA invoice — chase payment</span>
+          <span class="track-deadline">Money already earned</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">You did a £350 training day yesterday. That money exists — it's sitting in their accounts payable. Chasing a legitimate invoice is professionalism, not pestering.</p>
+          <div class="solution-option opt-mid">
+            <div class="opt-icon">📞</div>
+            <div class="opt-body">
+              <p class="opt-title">Message TKA today about invoice timing</p>
+              <p class="opt-desc">Keep it light — "just wanted to check payment timing as I have something coming up." Most organisations will expedite if asked nicely.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Message today</span>
+                <span class="opt-tag tag-amount">£350 — already earned</span>
+                <span class="opt-tag tag-effort">5 minutes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-header track-supp">
+          <span class="track-title">Games at CEX</span>
+          <span class="track-deadline">Supplementary</span>
+        </div>
+        <div class="track-body">
+          <div class="solution-option opt-weak">
+            <div class="opt-icon">🎮</div>
+            <div class="opt-body">
+              <p class="opt-title">Sell games at CEX this weekend</p>
+              <p class="opt-desc">Probably £30–80 on its own. Not enough alone but adds up. Zero friction, instant cash.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">This weekend</span>
+                <span class="opt-tag tag-amount">£30–80</span>
+                <span class="opt-tag tag-effort">Very low</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — in order</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Today — list top MTG cards on Facebook groups</strong>UK MTG buy/sell groups. Price 5–10% below Cardmarket. Take first offer that gets you to £200+.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Today — message TKA about invoice timing</strong>Light and friendly. 5 minutes, £350 potentially accelerated.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Today/tomorrow — list full collection on Cardmarket</strong>Won't hit Tuesday but funds next week. Do in parallel.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Weekend — CEX run with games</strong>Supplementary. Every £20 counts toward Tuesday.</p></li>
+        <li class="step"><div class="step-num">5</div><p class="step-text"><strong>Monday — follow up any Facebook leads</strong>Chase anyone who showed interest. Offer local collection, be flexible on meeting point.</p></li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Note to self — how to avoid this in future</p>
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">Emergency cash shouldn't come from assets</h3>
+        <p class="card-body">Selling MTG cards and games works once. It's not repeatable income. The fact that this is the most realistic Tuesday option is a signal — not a solution. The goal isn't to have better emergency options. It's to not have emergencies.</p>
+        <p class="card-body">The long term income solution (see sidebar) is the thing that makes this conversation unnecessary in future.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     PAGE: Income — long term
+════════════════════════════════════ -->
+<main class="content" id="page-income-long">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Solution · Personal finance · April 2026</p>
+    <span class="page-type-badge type-solution">Solution</span>
+    <h2 class="cs-title">Income — long term</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Current position</p><p class="abw-text">Income support + occasional training days. Burnt out from full-time dev. No repeatable client pipeline.</p></div>
+      <div class="abw-cell"><p class="abw-label">Where I need to be</p><p class="abw-text">£1,000–1,500/month from websites and web apps. 3–4 days client work, rest on own projects. Work from home.</p></div>
+      <div class="abw-cell"><p class="abw-label">Time horizon</p><p class="abw-text">1–3 months to first stable month. Build the pipeline now, income follows.</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="section">
+      <p class="section-label">The honest picture</p>
+
+      <div class="card">
+        <span class="badge badge-green">Clarity</span>
+        <h3 class="card-title">What you actually want — and why it's achievable</h3>
+        <p class="card-body">Work from home. Interesting varied work. Help people. Build things. Go to the gym. Eventually get paid for the things you'd build anyway. Client work is the bridge — not the dream.</p>
+        <p class="card-body">At Attunely pricing, £1,000–1,500/month is roughly 3–4 small website jobs a month, or 1–2 larger ones, or a mix with the occasional training day. That's not an enormous pipeline. Ray was a cold call that turned warm. You just need more Rays — found more systematically.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">The constraint isn't skill — it's repeatability</h3>
+        <p class="card-body">You found Ray by cold calling 30–40 people. That worked. But it was random — you haven't done it since, and you nearly lost the live deal by not following up. The gap isn't what you can build. It's having a simple, repeatable system for finding and converting clients so that income isn't random.</p>
+        <p class="card-body">Right now your income looks like: nothing → nothing → training day → nothing → nothing. What you need is a pipeline that produces a steadier signal, even if small.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Three tracks to get there</p>
+
+      <div class="track">
+        <div class="track-header track-urgent">
+          <span class="track-title">Track 1 — Pipeline</span>
+          <span class="track-deadline">Start this week</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">A simple repeatable way to find people like Ray. Not a complex CRM or elaborate funnel — just a weekly habit that produces leads.</p>
+
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">📞</div>
+            <div class="opt-body">
+              <p class="opt-title">Cold calling — you've already proven this works</p>
+              <p class="opt-desc">You called 30–40 people and got Ray. That's a real conversion. The problem wasn't the method — it was doing it once and stopping. Even 10 calls a week, consistently, produces leads over time.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Weekly habit</span>
+                <span class="opt-tag tag-amount">1–2 warm leads/month</span>
+                <span class="opt-tag tag-effort">Medium effort</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">🌐</div>
+            <div class="opt-body">
+              <p class="opt-title">Attunely — your warm network for therapists/counsellors</p>
+              <p class="opt-desc">You already have a niche — digital presence for therapists. That's a specific audience with specific pain (bad Wix sites, expensive hosting). A focused niche is easier to build a pipeline in than "any small business."</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Ongoing</span>
+                <span class="opt-tag tag-amount">£250–2,750 per job</span>
+                <span class="opt-tag tag-effort">Low once warm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-option opt-mid">
+            <div class="opt-icon">💬</div>
+            <div class="opt-body">
+              <p class="opt-title">Network outreach — paste your LinkedIn contacts in</p>
+              <p class="opt-desc">You mentioned doing a methodical scan of your network. Do this. Categorise by warmth and likely need, produce a shortlist of 5–10 people worth approaching with a specific offer this month.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">This week</span>
+                <span class="opt-tag tag-amount">Variable</span>
+                <span class="opt-tag tag-effort">One session</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-header track-mid">
+          <span class="track-title">Track 2 — Offer clarity</span>
+          <span class="track-deadline">Define before next outreach</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">The Ray quote had three products at three price points in one email. Before you do any more outreach, you need to know exactly what you're leading with and at what price — so you never have to make that decision mid-conversation again.</p>
+
+          <div class="solution-option opt-strong">
+            <div class="opt-icon">🎯</div>
+            <div class="opt-body">
+              <p class="opt-title">Lead offer — one clear thing you sell first</p>
+              <p class="opt-desc">Based on what feels natural and least like a grind: a small business website. Define the scope, the price, and what's included. This is what you lead with in every cold conversation. Everything else is an upsell.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Define this week</span>
+                <span class="opt-tag tag-amount">£250–500 per job</span>
+                <span class="opt-tag tag-effort">Low — you already do this</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-option opt-mid">
+            <div class="opt-icon">📈</div>
+            <div class="opt-body">
+              <p class="opt-title">Upsell path — what comes after the first job</p>
+              <p class="opt-desc">Ray's £250 migration is a foot in the door. After a smooth delivery, the £399 website and eventually the £2,750 EAP become natural conversations. Map this out so it's intentional, not accidental.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">After first delivery</span>
+                <span class="opt-tag tag-amount">£399–2,750</span>
+                <span class="opt-tag tag-effort">Low — relationship already warm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-header track-supp">
+          <span class="track-title">Track 3 — Protection</span>
+          <span class="track-deadline">Build in from the start</span>
+        </div>
+        <div class="track-body">
+          <p class="card-body" style="margin-bottom:1rem;">You burnt out doing full-time dev. That can't happen again. The way to prevent it isn't to earn less — it's to build hard limits into how you work from the start, before client work has a chance to expand and fill all available space.</p>
+
+          <div class="solution-option opt-mid">
+            <div class="opt-icon">🏠</div>
+            <div class="opt-body">
+              <p class="opt-title">Work from home — non-negotiable</p>
+              <p class="opt-desc">This isn't a preference. It's a condition for sustainable work. Gym access, your environment, your rhythm. Any client work that requires you on-site full time is the wrong kind of client work for you.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-effort">Boundary to set now</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-option opt-mid">
+            <div class="opt-icon">🔒</div>
+            <div class="opt-body">
+              <p class="opt-title">Ring-fence building time — minimum 2 days/week</p>
+              <p class="opt-desc">Client work expands to fill available time if you let it. Decide now: 2 days per week minimum are for your own projects — Swimmer, other ideas, whatever you're building. This is protected time, not leftover time.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-effort">Decision to make now</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-option opt-weak">
+            <div class="opt-icon">💡</div>
+            <div class="opt-body">
+              <p class="opt-title">The long game — client work funds the building work</p>
+              <p class="opt-desc">You said it clearly: eventually your work would become the stuff you get paid on. That's the goal. Client work right now isn't a compromise — it's the funding mechanism for the thing you actually want to build. Keeping that framing helps it feel less like a grind.</p>
+              <div class="opt-meta">
+                <span class="opt-tag tag-speed">Ongoing mindset</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">What a sustainable week looks like</p>
+
+      <div class="card">
+        <table class="data-table">
+          <thead><tr><th>Day</th><th>Focus</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Monday</td><td class="col-good">Client work</td><td>Outreach, calls, delivery</td></tr>
+            <tr><td>Tuesday</td><td class="col-good">Client work</td><td>Outreach, calls, delivery</td></tr>
+            <tr><td>Wednesday</td><td class="col-good">Client work</td><td>Outreach, calls, delivery</td></tr>
+            <tr><td>Thursday</td><td class="col-blue" style="color:var(--blue);">Own projects</td><td>Swimmer, building, experimenting</td></tr>
+            <tr><td>Friday</td><td class="col-blue" style="color:var(--blue);">Own projects</td><td>Swimmer, building, experimenting</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body" style="margin-top:0.75rem;">This isn't fixed — some weeks will be heavier on client work, some lighter. But the shape gives you permission to stop at 3 days of client work and not feel guilty about it. The other two days aren't wasted. They're the point.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — in order</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Define your lead offer this week</strong>One product, one price, one clear scope. Small business website — what's included, what it costs, what the process looks like. Write it down so you never have to decide mid-conversation.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Call Ray — close the May migration</strong>This is your first real client delivery. Do it well. Everything else builds from here.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Paste your LinkedIn network in — do the methodical scan</strong>Categorise by warmth and likely need. Produce a shortlist of 5–10 people to approach this month with your lead offer.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Resume cold calling — 10 calls a week</strong>You've proven this works. Make it a weekly habit, not a one-off event. Focus on small businesses in Liverpool to start — local connection is a legitimate legitimacy signal even if it's not a warmth signal.</p></li>
+        <li class="step"><div class="step-num">5</div><p class="step-text"><strong>Ring-fence Thursday and Friday for your own work</strong>Decide this now, before a client fills the space. These days are for building — Swimmer, whatever comes next. Protected, not leftover.</p></li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Note to self</p>
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">Client work is the bridge, not the destination</h3>
+        <p class="card-body">You have big ambitions — building systems that help people, eventually getting paid for the things you'd build anyway. That's a completely coherent and achievable long term direction. But it requires keeping the lights on in the meantime without burning out again.</p>
+        <p class="card-body">The risk is that client work expands, the building work shrinks, you start to resent the client work, and you're back to burnout inside 18 months. The protection isn't earning less. It's keeping the two things clearly separated — client work funds the week, building work is the week.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     PAGE: TKA invoice question
+════════════════════════════════════ -->
+<main class="content" id="page-tka-invoice">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Solution · Relationship management · April 2026</p>
+    <span class="page-type-badge type-solution">Solution</span>
+    <h2 class="cs-title">TKA — should I ask for early payment?</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">The situation</p><p class="abw-text">Delivered a training day yesterday. Invoice submitted this morning. Standard 30-day terms. Going on holiday Tuesday and could use the £350 sooner.</p></div>
+      <div class="abw-cell"><p class="abw-label">The complication</p><p class="abw-text">Have a contact (Sophie) but have only ever asked her for things. Previously threatened legal action on a late invoice. Pattern of being a problem, not an asset.</p></div>
+      <div class="abw-cell"><p class="abw-label">The answer</p><p class="abw-text">Don't ask. Send a warm no-ask email instead. Protect the relationship — it's worth more than early payment.</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="section">
+      <p class="section-label">The honest analysis</p>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">The pattern they've already noticed</h3>
+        <p class="card-body">Every interaction Sophie has had with you has involved you needing something — work, payment, more work. She doesn't have a mental model of you as someone who gives value and occasionally asks. She has a mental model of you as someone who asks. Adding another ask, even a polite one, confirms that pattern rather than breaking it.</p>
+        <p class="card-body">The court claim threat is also still in the room. From their perspective, you're someone who escalates when not paid quickly. Asking for early payment right after a session carries a subtext they'll be aware of even if you don't intend it.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">The maths don't work in favour of asking</h3>
+        <p class="card-body">Upside: £350 arriving 2–3 weeks earlier than it would anyway. Downside: confirming a problem pattern with a contact who controls access to 1–2 training days every 2 months — worth £700–1,400/year to you. That's not a trade worth making for early payment on a single invoice.</p>
+        <a class="concept-link" href="#concept-relationship-equity">Understand relationship equity</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">The move</span>
+        <h3 class="card-title">What to actually do — a warm no-ask email</h3>
+        <p class="card-body">Send Sophie a short, professional, genuinely warm email today. No mention of payment timing. No mention of the holiday. Just a human confirming the invoice is in and saying something real about the day.</p>
+        <p class="card-body" style="background:var(--page);border-left:3px solid var(--teal);padding:0.75rem 1rem;border-radius:4px;font-style:italic;margin-top:0.5rem;">"Hi Sophie — just to confirm I've submitted the invoice for yesterday's session. Really enjoyed the day, the group asked some great questions. Let me know if you need anything from my end."</p>
+        <p class="card-body">That's it. This lands you in her inbox as a professional who communicates clearly and doesn't cause problems. Exactly the opposite of the pattern you want to break.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">The bigger picture — rebuilding TKA as a relationship</p>
+
+      <div class="card">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">You can't spend equity you haven't built</h3>
+        <p class="card-body">Every relationship has a balance — deposits (value given, problems solved, things made easier) and withdrawals (asks, problems created, things needed). You've been running a deficit with Sophie. That doesn't mean the relationship is dead — it means you need to make deposits before you can make withdrawals again.</p>
+        <p class="card-body">Deposits with Sophie look like: delivering sessions with zero admin friction, sending invoices promptly and correctly, being easy to communicate with, occasionally sharing something useful with no ask attached. None of these are dramatic. They just shift the pattern over time.</p>
+        <a class="concept-link" href="#concept-relationship-equity">Understand relationship equity</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">How to get more TKA work — without asking Sophie directly</h3>
+        <p class="card-body">The best way to get more training days isn't to ask Sophie for them. It's to be so easy and good to work with that she thinks of you first when something comes up. That means: submit invoices same day, confirm sessions promptly, don't create admin work for her, and be the trainer who never causes a problem.</p>
+        <p class="card-body">Over time, you could also ask if there are other contacts at TKA who book trainers — diversifying your contact base so you're not entirely dependent on one relationship you've had friction with.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-relationship-equity">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Relationship equity — deposits and withdrawals</h3>
+        <p class="card-body">Every professional relationship has an implicit balance sheet. Deposits are things that make the other person's life easier or better — solving problems, delivering value, being reliable, sharing something useful. Withdrawals are asks — for time, money, favours, exceptions.</p>
+        <p class="card-body">You can only make withdrawals up to your balance. If you've been making withdrawals without deposits, your balance is low or negative — and further withdrawals carry real relationship risk regardless of how politely they're phrased.</p>
+        <table class="data-table">
+          <thead><tr><th>Deposits (build equity)</th><th>Withdrawals (spend equity)</th></tr></thead>
+          <tbody>
+            <tr><td>Delivering a session well</td><td>Asking for early payment</td></tr>
+            <tr><td>Submitting invoice same day</td><td>Asking for more work</td></tr>
+            <tr><td>Being easy to communicate with</td><td>Threatening legal action</td></tr>
+            <tr><td>Sharing something useful unprompted</td><td>Chasing repeatedly</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">With Sophie, you've made several withdrawals and few deposits. The answer isn't to stop asking forever — it's to make consistent deposits first until the balance is positive again.</p>
+        <span class="ref">Stephen Covey, <em>The 7 Habits of Highly Effective People</em> (1989) — the "emotional bank account" concept. Also Dale Carnegie, <em>How to Win Friends and Influence People</em> (1936).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Today — send the warm no-ask email to Sophie</strong>Invoice confirmed, something genuine about the day, offer to help if needed. Nothing else.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>For Tuesday money — focus on MTG cards and CEX</strong>That's your real lever this week. The TKA invoice will arrive in 30 days regardless.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Going forward — make deposits with Sophie before any withdrawals</strong>Easy to work with, zero admin friction, prompt invoicing. Rebuild the balance before the next ask.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Ask Sophie if there are other contacts who book trainers at TKA</strong>Not now — after 2–3 smooth sessions. Diversify the contact base so you're not dependent on one relationship.</p></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     PAGE: NESO Training Day
+════════════════════════════════════ -->
+<main class="content" id="page-tka-course">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Case study · TKA / NESO · April 2026</p>
+    <span class="page-type-badge type-case">Case study</span>
+    <h2 class="cs-title">NESO training day — git &amp; ADO</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Action taken</p><p class="abw-text">Delivered a full day git and ADO training course to 13 NESO delegates. Went in cold with no briefing on the client or their needs.</p></div>
+      <div class="abw-cell"><p class="abw-label">Behaviour wanted</p><p class="abw-text">Delegates engaged, learning what they came for, leaving with something concrete and useful. A session that felt good to deliver.</p></div>
+      <div class="abw-cell"><p class="abw-label">What happened</p><p class="abw-text">Strong morning, deteriorated after lunch. Room disengaged by 3:30pm. Mismatch between content delivered and what the room actually needed. Forgot the quiz. Left feeling miserable.</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="section">
+      <p class="section-label">What was really going on — three threads</p>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Thread 1 — You never found out what they actually needed</h3>
+        <p class="card-body">The icebreaker asked for a fun fact. You asked a bit about backgrounds. But the one question that would have changed the entire day — "what do you actually want to get out of today?" — never got asked directly.</p>
+        <p class="card-body">What you discovered too late: a data analysis team, mostly Excel users, being put through a git and ADO course. Not there to become git experts. Almost certainly there to understand governance, policies, and how to set up a correct workflow for their move into ADO. That's a completely different course to the one you delivered.</p>
+        <p class="card-body">This wasn't your fault entirely — TKA gave you no briefing. But there was a 30-minute window at the start of the day where you could have diagnosed the room and adjusted. That window wasn't used.</p>
+        <span class="ref">The Mom Test principle — Rob Fitzpatrick, <em>The Mom Test</em> (2013). Ask about what people actually need before presenting what you have. Applies equally to training as to sales.</span>
+        <a class="concept-link" href="#concept-needs-diagnosis">Understand needs diagnosis</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Thread 2 — You undermined your own authority</h3>
+        <p class="card-body">You said "I'm just a dev" several times. You were worried they knew more than you. In reality, most of them were Excel users who desperately wanted someone to steer the ship and tell them what to think.</p>
+        <p class="card-body">The painful irony: you spent the morning worrying about being found out, showing reflog and detached heads to prove your credentials — while they spent the morning wanting direction and certainty, not depth. You were both performing confidence at each other while both feeling uncertain.</p>
+        <p class="card-body">The one person who challenged you on git semantics ("it's dynamic, not static") wasn't undermining you — he was engaging. That's actually the best thing that can happen in a technical room. But it probably landed harder than it should have given how shaky your authority already felt.</p>
+        <span class="ref">Amy Cuddy, <em>Presence</em> (2015) — how projected confidence affects group dynamics. Also relates to imposter syndrome literature: Pauline Clance &amp; Suzanne Imes, "The Imposter Phenomenon" (1978).</span>
+        <a class="concept-link" href="#concept-trainer-authority">Understand trainer authority</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Thread 3 — You taught to your interests, not their needs</h3>
+        <p class="card-body">When you hit the reflog and detached head slides, your instinct was generous — the slide doesn't explain this properly, they should know it, it's foundational. But you made a unilateral decision about what they needed without checking.</p>
+        <p class="card-body">The result: a room of Excel users getting a deep dive on git internals they didn't ask for and couldn't yet use. They absorbed it politely — because they were polite — but it wasn't what they came for. And the energy it consumed left less room for the ADO governance content they actually needed.</p>
+        <p class="card-body">This connects directly to Thread 1. If you'd known in the first 30 minutes what they were actually there for, you'd have known not to go deep on reflog. The diagnostic failure upstream caused the content mismatch downstream.</p>
+        <span class="ref">Malcolm Knowles, <em>The Adult Learner</em> (1973) — andragogy: adults learn best when content is immediately relevant to their situation and goals, not when it's intrinsically interesting to the teacher.</span>
+        <a class="concept-link" href="#concept-andragogy">Understand adult learning</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">What went well — worth keeping</p>
+
+      <div class="card">
+        <span class="badge badge-green">Strength</span>
+        <h3 class="card-title">The morning was good and people did thank you</h3>
+        <p class="card-body">The session wasn't a disaster. People thanked you at the end. Sarah added you on LinkedIn. One delegate came over privately to ask for career advice — that only happens when someone found you credible and approachable. These are real positive signals, not politeness.</p>
+        <p class="card-body">The warmth you brought to the room — ending on a personal note, being genuinely kind — is a real asset. The content mismatch was the problem, not you as a person in that room.</p>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-green">Strength</span>
+        <h3 class="card-title">Your technical depth is genuinely valuable</h3>
+        <p class="card-body">Knowing reflog, detached head, git internals — that's real expertise. The problem wasn't having it, it was deploying it without checking if it was wanted. The same knowledge, used at the right moment with the right room, is a significant differentiator from a trainer who just reads slides.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-needs-diagnosis">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Needs diagnosis — the first 30 minutes are everything</h3>
+        <p class="card-body">The single most valuable thing a trainer can do at the start of any session is find out what the room actually needs — not what the course outline says, not what TKA told them to cover, but what these specific people in this specific room are trying to solve.</p>
+        <p class="card-body">This requires moving beyond fun facts and background questions to direct, specific questions about goals and context. Done well, it takes 10–15 minutes and changes everything that follows.</p>
+        <table class="data-table">
+          <thead><tr><th>Weak opening questions</th><th class="col-good">Strong opening questions</th></tr></thead>
+          <tbody>
+            <tr><td>"Tell me a fun fact about yourself"</td><td class="col-good">"What's the one thing you'd love to leave today knowing?"</td></tr>
+            <tr><td>"What's your background?"</td><td class="col-good">"What's your biggest frustration with git right now?"</td></tr>
+            <tr><td>"How much do you know about git?"</td><td class="col-good">"What does your team actually use git for day to day?"</td></tr>
+            <tr><td>"Any questions before we start?"</td><td class="col-good">"What would make today feel like time well spent?"</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">The answers to these questions let you make real-time decisions about depth, pace, and which content to prioritise. They also signal to the room that this is a session designed around them — which immediately improves engagement.</p>
+        <span class="ref">Rob Fitzpatrick, <em>The Mom Test</em> (2013) — asking questions that surface genuine needs rather than confirming assumptions. Also Donald Kirkpatrick, <em>Evaluating Training Programs</em> (1994) — the importance of learning objectives aligned to actual learner needs.</span>
+      </div>
+
+      <div class="card card-concept" id="concept-trainer-authority">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Trainer authority — why the room needs you to own it</h3>
+        <p class="card-body">When you say "I'm just a dev," you're trying to be humble. What the room hears is "the person running this session isn't confident they should be here." That creates anxiety — not warmth. Adults in a training room need to believe the trainer is the right person to guide them. Undermining that belief, even gently, makes them feel unsafe.</p>
+        <p class="card-body">Authority in a training context isn't arrogance. It's clarity. "I'm going to guide you through this" is not a claim to know everything — it's a commitment to be their navigator for the day. You can be humble about your limits without undermining your right to lead the session.</p>
+        <table class="data-table">
+          <thead><tr><th>Undermining authority</th><th class="col-good">Owning authority with humility</th></tr></thead>
+          <tbody>
+            <tr><td>"I'm just a dev doing this course"</td><td class="col-good">"I've used git daily for years — let's dig in"</td></tr>
+            <tr><td>"Some of you might know more than me"</td><td class="col-good">"Great question — I want to hear from the room on that"</td></tr>
+            <tr><td>"I'm not sure about ADO specifically"</td><td class="col-good">"ADO is newer to me — let's work through this together"</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">The third example is key — "let's work through this together" is honest about your limits without surrendering leadership. It actually increases trust because it's genuine.</p>
+        <span class="ref">Amy Cuddy, <em>Presence</em> (2015) — presence and authority in high-stakes situations. Also relates to Pauline Clance &amp; Suzanne Imes, "The Imposter Phenomenon" (1978).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-andragogy">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Andragogy — how adults actually learn</h3>
+        <p class="card-body">Malcolm Knowles coined the term andragogy to distinguish how adults learn from how children learn. The core insight: adults are not empty vessels to fill with knowledge. They come with existing experience, specific goals, and immediate problems they're trying to solve. They learn best when content connects directly to those goals — and disengage when it doesn't.</p>
+        <table class="data-table">
+          <thead><tr><th>Children learning (pedagogy)</th><th class="col-good">Adults learning (andragogy)</th></tr></thead>
+          <tbody>
+            <tr><td>Accept content at face value</td><td class="col-good">Need to know why it's relevant</td></tr>
+            <tr><td>Teacher-directed</td><td class="col-good">Self-directed — want some control</td></tr>
+            <tr><td>Content is the curriculum</td><td class="col-good">Content must solve a real problem</td></tr>
+            <tr><td>Intrinsic curiosity is enough</td><td class="col-good">Immediate applicability is essential</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">Reflog and detached head are fascinating — to you, and to anyone who uses git deeply. But to an Excel user being asked to adopt ADO, they're not immediately applicable. Andragogy says: find out what problem they're trying to solve, then teach the content that solves it. Not the other way around.</p>
+        <span class="ref">Malcolm Knowles, <em>The Adult Learner</em> (1973, updated 2015). Foundational text in adult education theory.</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">What to do differently next time — first half of the day</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Demand a briefing from TKA before every session</strong>Who are the delegates? What's their technical level? What does the client want them to leave with? This is a professional ask, not a difficult one. If TKA won't provide it, email the Sarah/POC contact directly the week before.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Redesign the icebreaker — make it diagnostic</strong>Replace "fun fact" with "what's the one thing you'd love to leave today knowing?" or "what's your biggest frustration with git right now?" Take 10 minutes to actually hear the answers. Let them change what you do next.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Own the room from the first sentence</strong>No "I'm just a dev." You know git deeply. That's enough. Where you're less confident (ADO), say "let's work through this together" — honest but not self-undermining.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Before going deep on any topic — check relevance first</strong>"Before I go into reflog in detail — is that something you'd actually use day to day?" One question. Saves 20 minutes of content that doesn't land.</p></li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — with value generated</p>
+
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Value to you</th>
+              <th>Value to them</th>
+              <th>Effort</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Write up this case study</td>
+              <td class="col-good">High — clarity on patterns, concepts to learn, what to change next time</td>
+              <td>None</td>
+              <td class="col-good">Done</td>
+            </tr>
+            <tr>
+              <td>Email TKA with reflections and suggestions for improving the course briefing process</td>
+              <td class="col-good">Medium — positions you as a professional who improves, opens dialogue about future work</td>
+              <td class="col-good">Medium — genuinely useful feedback if they act on it. Better courses = happier clients</td>
+              <td>Low — one email</td>
+            </tr>
+            <tr>
+              <td>Message Sarah on LinkedIn — send something genuinely useful (resource, pdf, link) related to git/ADO governance</td>
+              <td class="col-good">Medium — relationship deposit, keeps you visible, may lead to more work</td>
+              <td class="col-good">High if relevant — she's young, building her career, a useful resource lands well</td>
+              <td>Low-medium — need to find or make the right resource</td>
+            </tr>
+            <tr>
+              <td>Message Sarah asking if there's anything specific she or the team still need help with</td>
+              <td class="col-good">Medium — could open a paid follow-up or referral</td>
+              <td class="col-good">Medium — gives the team a way to get unresolved questions answered</td>
+              <td>Very low — one message</td>
+            </tr>
+            <tr>
+              <td>The girl who asked for career advice — lesson learnt: always get their email or contact details in the room</td>
+              <td class="col-good">High future value — warm leads who approach you are gold. Never lose them again</td>
+              <td class="col-good">High — they asked for help and didn't get it. Next time they will</td>
+              <td>Zero — just a habit to build</td>
+            </tr>
+            <tr>
+              <td>Build a "end of session" slide — LinkedIn, GitHub, email — shown in last 5 minutes of every course</td>
+              <td class="col-good">High — every session becomes a networking opportunity. Compounds over time</td>
+              <td class="col-good">Low-medium — gives them a way to follow up if they want to</td>
+              <td>Very low — make it once, use forever</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">The girl who asked for help — never lose a warm lead again</h3>
+        <p class="card-body">Someone sought you out after the session. That's the warmest possible signal — she found you credible enough to approach privately and ask for help. Then she didn't add you on LinkedIn and you lost the thread entirely.</p>
+        <p class="card-body">The lesson isn't "get them to add me on LinkedIn." LinkedIn is passive — people forget, get distracted, don't follow through. The lesson is: when someone approaches you for help, you take their contact details. Their email, their number. Don't rely on them to make the next move. You make the next move.</p>
+        <p class="card-body">"Here's my card — and can I grab your email? I'll send you a couple of things that might help." That's it. Thirty seconds. Now you're in control of the follow-up.</p>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015) — inbound interest is the highest quality lead you can get. Never let it leave the room without capturing it.</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Still to explore in a future session</p>
+      <div class="placeholder-card">
+        <strong>Energy management, prep, and the ending</strong>
+        The 5:30am start, post-lunch crash, forgetting the quiz, not leaving contact details — these are real threads worth pulling. To be worked through next session.
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     PAGE: Prompt Library
+════════════════════════════════════ -->
+<main class="content" id="page-prompts">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Reference</p>
+    <span class="page-type-badge" style="background:var(--purple-soft);color:var(--purple);">Prompt library</span>
+    <h2 class="cs-title">Start a new session with Claude</h2>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="section">
+      <p class="section-label">Case study — something that happened</p>
+
+      <div class="card">
+        <h3 class="card-title">New case study prompt</h3>
+        <p class="card-body">Use when you took an action, it didn't go as planned, and you want to understand why and learn from it.</p>
+        <div class="prompt-block" onclick="copyPrompt(this)">
+          <div class="prompt-copy-hint">Click to copy</div>
+          <pre class="prompt-text">I want to create a personal case study. Here is what happened:
+
+Action I took:
+[What did you do?]
+
+Behaviour I wanted to see:
+[What did you hope would happen?]
+
+What actually happened:
+[What actually happened?]
+
+Please help me understand:
+- What conceptual tools or frameworks I was missing
+- The psychology behind what happened
+- A diagnosis of my specific approaches
+- What to do differently next time
+
+Please ask me questions one at a time using the popup tool to go deeper before analysing.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">Solution — an ongoing problem to solve</p>
+
+      <div class="card">
+        <h3 class="card-title">New solution prompt</h3>
+        <p class="card-body">Use when you have an ongoing pain point or challenge with fixable next steps. Not a past event — a current situation.</p>
+        <div class="prompt-block" onclick="copyPrompt(this)">
+          <div class="prompt-copy-hint">Click to copy</div>
+          <pre class="prompt-text">I want to work through a problem and develop a solution. Here is my situation:
+
+Current position:
+[Where are you now?]
+
+Where I'd like to be:
+[What does success look like?]
+
+Time available:
+[When do you need this solved by?]
+
+Please help me:
+- Understand the real shape of the problem
+- Identify the best solution paths with honest tradeoffs
+- Build a clear set of next steps
+
+Please ask me questions one at a time using the popup tool before diving in.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">Quick question — one specific situation</p>
+
+      <div class="card">
+        <h3 class="card-title">Quick situation prompt</h3>
+        <p class="card-body">Use when you have a specific decision or situation and need an honest, direct answer. Not a full case study — just clear thinking on one thing.</p>
+        <div class="prompt-block" onclick="copyPrompt(this)">
+          <div class="prompt-copy-hint">Click to copy</div>
+          <pre class="prompt-text">I have a specific situation I want to think through clearly.
+
+The situation:
+[Describe it honestly — the context, the people involved, what's at stake]
+
+The question:
+[What specifically do you want to know or decide?]
+
+Please give me an honest, direct assessment. Flag if you need more information before answering.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">Update an existing case study or solution</p>
+
+      <div class="card">
+        <h3 class="card-title">Follow-up / update prompt</h3>
+        <p class="card-body">Use when something has changed on an existing case study or solution — you tried something, got a result, or want to add new threads.</p>
+        <div class="prompt-block" onclick="copyPrompt(this)">
+          <div class="prompt-copy-hint">Click to copy</div>
+          <pre class="prompt-text">I want to add an update to an existing case study / solution.
+
+Which one:
+[Name the case study or solution — e.g. "Ray website quote" or "Income short term"]
+
+What's changed or what I tried:
+[What happened since the last session?]
+
+What I want to add:
+[New diagnosis? New concept? Updated next steps? New outcome?]
+
+Please help me work through this and tell me what to add to the document.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">How the session structure works</p>
+
+      <div class="card">
+        <span class="badge badge-purple">Reference</span>
+        <h3 class="card-title">The anatomy of a good session</h3>
+        <p class="card-body">Every session follows roughly the same shape — conversation first, document second. The document is the output, not the session itself.</p>
+        <table class="data-table">
+          <thead><tr><th>Phase</th><th>What happens</th><th>Your job</th></tr></thead>
+          <tbody>
+            <tr><td>1. Open</td><td>Paste the prompt, describe the situation</td><td>Be honest, don't filter</td></tr>
+            <tr><td>2. Questions</td><td>Claude asks one at a time via popups</td><td>Answer honestly, even if uncomfortable</td></tr>
+            <tr><td>3. Analysis</td><td>Claude reflects back diagnosis, concepts, psychology</td><td>Push back if anything feels wrong</td></tr>
+            <tr><td>4. Build</td><td>Claude builds or updates the HTML document</td><td>Review, request changes</td></tr>
+            <tr><td>5. Next steps</td><td>Clear actions with value framing</td><td>Actually do them</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">Reference</span>
+        <h3 class="card-title">Tips for getting the most out of a session</h3>
+        <p class="card-body">The quality of the output is directly proportional to the honesty of the input. The most valuable moments in every session so far came from uncomfortable honest answers — "I wanted the validation", "I'm scared of calling him back", "honestly I have anti-traction with them."</p>
+        <p class="card-body">Don't filter for what sounds good. The document is private. Say the real thing.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<style>
+  .prompt-block {
+    background: #1a1814;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.15s;
+  }
+
+  .prompt-block:hover { opacity: 0.9; }
+
+  .prompt-copy-hint {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.75rem;
+  }
+
+  .prompt-block.copied .prompt-copy-hint {
+    color: #5dcaa5;
+  }
+
+  .prompt-text {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+</style>
+
+<!-- ═══════════════════════════════════
+     PAGE: Abi — warm relationship
+════════════════════════════════════ -->
+<main class="content" id="page-abi">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Solution · Relationships · April 2026</p>
+    <span class="page-type-badge type-solution">Solution</span>
+    <h2 class="cs-title">Abi — building a warm professional friendship</h2>
+    <div class="abw">
+      <div class="abw-cell"><p class="abw-label">Current position</p><p class="abw-text">Reconnected with an old friend on LinkedIn. Warm conversation, good advice exchanged, coffee in Brighton loosely planned. Conversation has stalled after an unanswered message.</p></div>
+      <div class="abw-cell"><p class="abw-label">Where I'd like to be</p><p class="abw-text">Free-flowing exchange of ideas. Mutual professional respect. Something between colleagues and friends. Her initiating sometimes, not just me.</p></div>
+      <div class="abw-cell"><p class="abw-label">Time available</p><p class="abw-text">No rush. Brighton visit end of May is the real milestone. Everything until then is just keeping the thread warm.</p></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <section class="section">
+      <p class="section-label">The honest picture</p>
+
+      <div class="card">
+        <span class="badge badge-green">Reframe</span>
+        <h3 class="card-title">The conversation is actually going well</h3>
+        <p class="card-body">Abi has been consistently warm. She gave real advice, recommended specific books, shared how her business actually works, agreed to coffee, and kept asking you questions. The conversation isn't broken — there's just an unanswered message from four days ago that didn't need a response.</p>
+        <p class="card-body">Your last message was an observation about AI copy quality sent at 9pm. It wasn't a question. She had nothing particular to add and moved on with her evening. That's it. There's no subtext.</p>
+        <a class="concept-link" href="#concept-reframing">Understand reframing</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">The awkwardness is coming from you, not her</h3>
+        <p class="card-body">Every message you send to Abi is carrying three things simultaneously: you're catching up with an old friend, auditioning as a peer, and extracting knowledge from someone you admire. That's a lot of weight. It leaks into how you write — long messages, lots of questions, over-effusive compliments ("I don't know what to say it's so impressive").</p>
+        <p class="card-body">Abi responds efficiently to direct questions about her experience. She doesn't do casual back-and-forth on LinkedIn. That's not coldness — it's just how she uses the platform. Understanding her medium is the fix, not changing your messages.</p>
+        <span class="ref">Medium matching concept — see Ray case study. The channel shapes the relationship as much as the content.</span>
+        <a class="concept-link" href="#concept-relationship-weight">Understand relationship weight</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">You're treating LinkedIn as a relationship-building platform — it isn't</h3>
+        <p class="card-body">The free-flowing exchange of ideas you want with Abi cannot happen over LinkedIn messages. It will happen in Brighton, over coffee and chess, or it won't happen at all. Everything between now and then is just keeping a warm thread open — not building the actual relationship.</p>
+        <p class="card-body">This is the same pattern as the Cassie conversation. LinkedIn is a professional space. People are efficient there. Trying to have a real friendship over it creates asymmetry that feels awkward — because it is.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">The pattern — worth naming for other relationships</p>
+
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">Admiration asymmetry — when you look up to someone too visibly</h3>
+        <p class="card-body">When you admire someone significantly — especially someone who has what you want — it creates an invisible power imbalance in the conversation. You start performing, over-explaining, asking too many questions, being effusive. They sense the weight and respond more carefully, which makes you feel the asymmetry more, which makes you perform more. It's a loop.</p>
+        <p class="card-body">The fix isn't to pretend you don't admire them. It's to remember that they're also just a person — with their own insecurities, their own questions, their own boring Mondays. Abi is impressive and also plays bullet chess on her phone and has been figuring things out as she goes, just like you. The moment you genuinely feel that rather than intellectually knowing it, the conversation shifts.</p>
+        <span class="ref">Robert Cialdini, <em>Influence</em> (1984) — social proof and how we behave differently around people we perceive as high status. Also Adam Grant, <em>Give and Take</em> (2013) on the dynamics of professional relationships.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">Message length asymmetry — when your messages dwarf theirs</h3>
+        <p class="card-body">You send long, multi-part messages. Abi sends short, efficient ones. That gap creates a felt imbalance — you feel like you're giving more than you're getting, which makes you try harder, which makes the messages longer, which makes her responses feel shorter by contrast.</p>
+        <p class="card-body">A useful rule: match the length and energy of the message you received, not the length and energy of what you feel like sending. If she sends two sentences, send two sentences back. This isn't about suppressing yourself — it's about calibrating to the rhythm of the other person.</p>
+        <span class="ref">Applies across all professional relationships. Documented in communication theory as reciprocity of disclosure — people feel most comfortable when self-disclosure is roughly matched.</span>
+        <a class="concept-link" href="#concept-message-calibration">Understand message calibration</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">What to actually do</p>
+
+      <div class="card">
+        <span class="badge badge-green">The move</span>
+        <h3 class="card-title">Two messages between now and Brighton. That's it.</h3>
+        <p class="card-body">The relationship gets built in person. Everything on LinkedIn until Brighton is just keeping the thread warm. That requires exactly two messages:</p>
+        <table class="data-table">
+          <thead><tr><th>When</th><th>Message</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>This week</td>
+              <td>"Interesting that AI has shifted things on the supply side — I hadn't thought about it from that angle. Makes sense that the mid-tier work has dried up."</td>
+              <td class="col-good">Closes the open loop naturally. No question, no pressure, no recovery attempt. Just responding to what she actually said.</td>
+            </tr>
+            <tr>
+              <td>~2 weeks before Brighton</td>
+              <td>"Still on for the 24th?"</td>
+              <td class="col-good">Practical, warm, easy to reply to. Lands natural rather than anxious because there's been space in between.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="card-body">After that — nothing until you're actually in Brighton. No checking in, no sharing articles, no Monday morning openers. Let it breathe.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-relationship-weight">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Relationship weight — when conversations carry too much</h3>
+        <p class="card-body">Every message in a relationship carries a certain weight — the sum of what you want from the other person, how much you need them to like you, and how much is riding on their reply. When that weight is high, it shows. Messages become longer, more careful, more loaded. The other person senses it even when they can't name it.</p>
+        <p class="card-body">Low-weight conversations feel easy and natural. High-weight conversations feel effortful — for both people. The goal isn't to care less. It's to separate the relationship from what you hope to get from it, so each message can just be a message rather than a bid for something.</p>
+        <p class="card-body">With Abi: the relationship is the thing. The advice, the networking, the professional connection — those are byproducts of a good relationship, not things you extract from it. Pursue the relationship and the rest follows. Pursue the rest and the relationship never quite forms.</p>
+        <span class="ref">Adam Grant, <em>Give and Take</em> (2013) — on the difference between transactional and generative professional relationships. Also Dale Carnegie, <em>How to Win Friends and Influence People</em> (1936) on genuine interest vs instrumental interest.</span>
+      </div>
+
+      <div class="card card-concept" id="concept-message-calibration">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Message calibration — matching rhythm and length</h3>
+        <p class="card-body">In any conversation, there's an implicit rhythm — the pace, length, and energy of exchanges. When one person consistently sends much longer messages than the other, it creates felt asymmetry. The longer-message sender feels like they're giving more; the shorter-message sender starts to feel pressure they can't name.</p>
+        <p class="card-body">Calibration means consciously matching the rough length and energy of what you received — not to suppress yourself, but to create balance. It signals that you're listening and responding, not broadcasting.</p>
+        <table class="data-table">
+          <thead><tr><th>They send</th><th>You send</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>2 sentences</td><td class="col-bad">5 paragraphs</td><td class="col-bad">Pressure, asymmetry, they pull back</td></tr>
+            <tr><td>2 sentences</td><td class="col-good">2–3 sentences</td><td class="col-good">Natural rhythm, easy to continue</td></tr>
+            <tr><td>A detailed question</td><td class="col-good">A detailed answer</td><td class="col-good">Matched energy, feels like real exchange</td></tr>
+          </tbody>
+        </table>
+        <p class="card-body">The exception: when someone asks you a big question — like Abi asking "what are you hoping to achieve with your agency?" — a longer answer is appropriate and expected. Calibration is about baseline rhythm, not a rigid word-count rule.</p>
+        <span class="ref">Reciprocity of disclosure — social psychology concept documented by Sidney Jourard, <em>The Transparent Self</em> (1971). People feel most comfortable when vulnerability and self-disclosure are roughly matched between conversation partners.</span>
+      </div>
+
+      <div class="card card-concept" id="concept-reframing">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Reframing — changing the lens, not the facts</h3>
+        <p class="card-body">Reframing is a psychological technique where you deliberately change the way you interpret a situation — not by ignoring the facts, but by choosing a different lens to view them through. The facts stay the same. The meaning you assign to them changes. And meaning is what drives how you feel and what you do next.</p>
+        <p class="card-body">It's not positive thinking or denial. A reframe has to be genuinely true — just a different true thing than the one you were focused on. The test: does the new frame actually fit the evidence? If yes, it's a reframe. If you're just telling yourself something comforting that isn't supported, that's wishful thinking and it won't hold.</p>
+        <table class="data-table">
+          <thead><tr><th>Original frame</th><th class="col-good">Reframe</th><th>Why it holds</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>"She left me hanging — something's wrong"</td>
+              <td class="col-good">"She had nothing to add to a casual observation at 9pm"</td>
+              <td>The message wasn't a question. Not replying is the normal response.</td>
+            </tr>
+            <tr>
+              <td>"I need to earn her respect"</td>
+              <td class="col-good">"She already agreed to coffee — respect is there"</td>
+              <td>She's investing time. That's evidence, not hope.</td>
+            </tr>
+            <tr>
+              <td>"The conversation is stilted and awkward"</td>
+              <td class="col-good">"LinkedIn isn't built for the conversation I want"</td>
+              <td>Her message length and efficiency is consistent — it's the platform, not the relationship.</td>
+            </tr>
+            <tr>
+              <td>"I said something awkward and damaged things"</td>
+              <td class="col-good">"One defensive message in a warm thread changes nothing"</td>
+              <td>The full conversation is warm. One message doesn't override that pattern.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="card-body">Reframing is most useful when you're in a spiral — when one data point (an unanswered message, a short reply, a moment of awkwardness) has become the frame for the entire relationship. Zooming out to the full evidence usually restores proportion.</p>
+        <p class="card-body">The skill to build: before you act on a feeling about a conversation, ask "what else could this mean?" You don't have to believe the alternative immediately. Just holding it as a possibility is usually enough to stop you sending the wrong message.</p>
+        <span class="ref">Aaron Beck, cognitive reframing as a core technique in Cognitive Behavioural Therapy (1970s). Also Albert Ellis, Rational Emotive Behaviour Therapy — the idea that events don't cause feelings, interpretations do. Applied to everyday communication in David Burns, <em>Feeling Good</em> (1980).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Note to self — the broader pattern</p>
+      <div class="card">
+        <span class="badge badge-coral">Pattern</span>
+        <h3 class="card-title">This shows up in other conversations too</h3>
+        <p class="card-body">The admiration asymmetry and message length pattern aren't unique to Abi. Check the LinkedIn outreach case study — the messages to Tosan and Paul have the same quality: long, self-disclosing, multi-question, over-eager. The Cassie conversation had it too before the pivot.</p>
+        <p class="card-body">The common thread: when you want something from a conversation — connection, advice, validation, a sale — the wanting shows up in the length and weight of what you write. The fix is the same every time: shorter, calmer, one thing at a time, let them come to you.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  function showPage(id, el) {
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+    document.querySelector('.sidebar').classList.remove('open');
+    return false;
+  }
+
+  function copyPrompt(el) {
+    const text = el.querySelector('.prompt-text').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      el.classList.add('copied');
+      el.querySelector('.prompt-copy-hint').textContent = '✓ Copied to clipboard';
+      setTimeout(() => {
+        el.classList.remove('copied');
+        el.querySelector('.prompt-copy-hint').textContent = 'Click to copy';
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

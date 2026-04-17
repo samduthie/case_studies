@@ -1,0 +1,90 @@
+{
+  "case_studies": [
+    {
+      "slug": "linkedin-cold-outreach-ghosted",
+      "title": "LinkedIn cold outreach getting ghosted",
+      "summary": "Outbound message response rate dropped below 5% despite steady volume.",
+      "problem": "Prospects viewed messages but did not engage, creating a stalled top-of-funnel.",
+      "outcome": "Raised reply rate and restored weekly qualified intro calls.",
+      "industry": "B2B SaaS",
+      "status": "published"
+    },
+    {
+      "slug": "ray-mitchell-stalled-website-quote",
+      "title": "Ray Mitchell stalled website quote",
+      "summary": "A warm website inquiry became inactive before proposal sign-off.",
+      "problem": "The quote lacked urgency and next-step clarity, causing decision drift.",
+      "outcome": "Re-engaged the buyer and moved the deal to accepted.",
+      "industry": "Agency Services",
+      "status": "published"
+    },
+    {
+      "slug": "neso-training-day-git-ado",
+      "title": "NESO training day - git and ADO",
+      "summary": "Delivered a full-day training session without prior audience briefing.",
+      "problem": "Training depth and focus did not align to the room's practical needs, and engagement dropped.",
+      "outcome": "Identified a repeatable needs-diagnosis approach to improve future sessions and client outcomes.",
+      "industry": "Training and Enablement",
+      "status": "published"
+    }
+  ],
+  "solutions": [
+    {
+      "slug": "sequence-personalization",
+      "name": "Sequence Personalization",
+      "description": "Rewrite first-touch and follow-up steps with role- and pain-aware personalization.",
+      "category": "Messaging"
+    },
+    {
+      "slug": "proposal-reframing",
+      "name": "Proposal Reframing",
+      "description": "Restructure quote narrative around outcomes, timeline, and explicit commitment steps.",
+      "category": "Sales Process"
+    },
+    {
+      "slug": "income-short-term",
+      "name": "Income - short term",
+      "description": "Prioritize fastest available cash tracks (asset sales and invoice follow-up) to bridge immediate deadlines.",
+      "category": "Personal Finance"
+    },
+    {
+      "slug": "income-long-term",
+      "name": "Income - long term",
+      "description": "Build a repeatable client pipeline that supports stable monthly revenue goals.",
+      "category": "Personal Finance"
+    },
+    {
+      "slug": "tka-invoice-relationship-first",
+      "name": "TKA invoice relationship-first response",
+      "description": "Protect long-term relationship equity with a no-ask communication pattern before payment acceleration asks.",
+      "category": "Relationship Management"
+    }
+  ],
+  "links": [
+    {
+      "case_study_slug": "linkedin-cold-outreach-ghosted",
+      "solution_slug": "sequence-personalization",
+      "ordering": 0
+    },
+    {
+      "case_study_slug": "ray-mitchell-stalled-website-quote",
+      "solution_slug": "proposal-reframing",
+      "ordering": 0
+    },
+    {
+      "case_study_slug": "ray-mitchell-stalled-website-quote",
+      "solution_slug": "tka-invoice-relationship-first",
+      "ordering": 1
+    },
+    {
+      "case_study_slug": "neso-training-day-git-ado",
+      "solution_slug": "income-short-term",
+      "ordering": 0
+    },
+    {
+      "case_study_slug": "neso-training-day-git-ado",
+      "solution_slug": "income-long-term",
+      "ordering": 1
+    }
+  ]
+}

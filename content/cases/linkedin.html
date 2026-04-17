@@ -1,0 +1,779 @@
+<!doctype html><html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>LinkedIn outreach</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4540;
+    --ink-light: #9a9490;
+    --ink-faint: #e8e4de;
+    --page: #faf8f4;
+    --sidebar: #f2efe9;
+    --sidebar-w: 260px;
+    --accent: #c0392b;
+    --teal: #0f6e56;
+    --teal-soft: #e1f5ee;
+    --amber: #854f0b;
+    --amber-soft: #faeeda;
+    --coral: #993c1d;
+    --coral-soft: #faece7;
+    --purple: #3c3489;
+    --purple-soft: #eeedfe;
+    --blue: #185fa5;
+    --blue-soft: #e6f1fb;
+    --green: #3b6d11;
+    --green-soft: #eaf3de;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--sidebar);
+    border-right: 1px solid var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 1.75rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .sidebar-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .sidebar-nav { padding: 1rem 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    padding: 0.5rem 1.25rem 0.35rem;
+    display: block;
+  }
+
+  .nav-section-divider {
+    border: none;
+    border-top: 1px solid var(--ink-faint);
+    margin: 0.75rem 0 0;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: rgba(0,0,0,0.04); }
+
+  .nav-item.active {
+    border-left-color: var(--accent);
+    background: rgba(192,57,43,0.06);
+  }
+
+  .nav-item-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    border: 1.5px solid var(--ink-light);
+    flex-shrink: 0;
+    margin-top: 5px;
+    transition: all 0.15s;
+  }
+
+  .nav-item-dot.dot-solution {
+    border-radius: 2px;
+    transform: rotate(45deg);
+    border-color: var(--amber);
+  }
+
+  .nav-item.active .nav-item-dot { background: var(--accent); border-color: var(--accent); }
+  .nav-item.active .nav-item-dot.dot-solution { background: var(--amber); border-color: var(--amber); }
+
+  .nav-item-text { flex: 1; }
+  .nav-item-title { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 1px; }
+  .nav-item-meta  { font-size: 11px; color: var(--ink-light); }
+
+  .nav-add {
+    margin: 0.5rem 1.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--ink-faint);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--ink-light);
+    transition: all 0.15s;
+    background: none;
+    width: calc(100% - 2.5rem);
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .nav-add:hover { border-color: var(--ink-light); color: var(--ink-mid); }
+  .nav-add-icon { font-size: 15px; line-height: 1; }
+
+  /* CONTENT */
+  .content { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: none; }
+  .content.active { display: block; }
+
+  /* PAGE TYPE BADGE */
+  .page-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+  .type-case     { background: var(--coral-soft); color: var(--coral); }
+  .type-solution { background: var(--amber-soft); color: var(--amber); }
+
+  /* HEADER */
+  .cs-header {
+    border-bottom: 1px solid var(--ink-faint);
+    padding: 2.5rem 3rem 2rem;
+  }
+
+  .cs-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .cs-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .abw {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--ink-faint);
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .abw-cell { background: white; padding: 0.85rem 1rem; }
+  .abw-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.3rem; }
+  .abw-text  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; }
+
+  /* BODY */
+  .cs-body { padding: 2.5rem 3rem 5rem; max-width: 900px; }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .card-concept { border-left: 3px solid var(--blue); scroll-margin-top: 2rem; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+
+  .badge-purple { background: var(--purple-soft); color: var(--purple); }
+  .badge-teal   { background: var(--teal-soft);   color: var(--teal); }
+  .badge-coral  { background: var(--coral-soft);  color: var(--coral); }
+  .badge-amber  { background: var(--amber-soft);  color: var(--amber); }
+  .badge-blue   { background: var(--blue-soft);   color: var(--blue); }
+  .badge-green  { background: var(--green-soft);  color: var(--green); }
+
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .card-body { font-size: 14px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 0.6rem; }
+
+  .ref {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-light);
+    font-style: italic;
+    border-left: 2px solid var(--ink-faint);
+    padding-left: 0.75rem;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+  }
+
+  .ref em { font-style: normal; text-decoration: underline; text-decoration-color: var(--ink-faint); }
+
+  .concept-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    border: 1px solid #cde2f5;
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: background 0.15s;
+  }
+
+  .concept-link:hover { background: #cde2f5; }
+  .concept-link::before { content: "→"; font-size: 11px; }
+
+  /* FUNNEL */
+  .funnel { margin: 1rem 0; display: flex; flex-direction: column; gap: 4px; }
+
+  .funnel-stage {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .funnel-stage-label { font-weight: 500; min-width: 155px; color: var(--ink); }
+  .funnel-stage-desc  { color: var(--ink-mid); font-size: 12px; line-height: 1.4; flex: 1; }
+  .funnel-stage.f1 { background: #f0f7ff; border-color: #cde2f5; }
+  .funnel-stage.f2 { background: #e8f4ef; border-color: #b8dece; }
+  .funnel-stage.f3 { background: #fdf3e3; border-color: #f0d8a8; }
+  .funnel-stage.f4 { background: #fdecea; border-color: #f5c4bb; }
+  .funnel-stage.f5 { background: #f0ebe8; border-color: #ddd5ce; }
+  .funnel-stage.highlighted { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .funnel-tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: white;
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* TABLES */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.75rem 0; }
+  .data-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-light); padding: 0 0.75rem 0.5rem; border-bottom: 1px solid var(--ink-faint); }
+  .data-table td { padding: 0.5rem 0.75rem; color: var(--ink-mid); border-bottom: 1px solid var(--ink-faint); vertical-align: top; line-height: 1.5; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table td:first-child { font-weight: 500; color: var(--ink); }
+  .col-bad  { color: var(--accent) !important; }
+  .col-good { color: var(--teal) !important; }
+
+  /* PIPELINE */
+  .pipeline { display: flex; flex-direction: column; gap: 4px; margin: 0.75rem 0; }
+
+  .pipeline-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    font-size: 13px;
+    border: 1px solid transparent;
+    flex-wrap: wrap;
+  }
+
+  .pipeline-label { font-weight: 500; min-width: 130px; color: var(--ink); }
+  .pipeline-desc  { color: var(--ink-mid); font-size: 12px; flex: 1; }
+  .pipeline-tag   { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
+  .p-live    { background: #e8f4ef; border-color: #b8dece; }
+  .p-waiting { background: #fdf3e3; border-color: #f0d8a8; }
+  .p-ice     { background: #f0f7ff; border-color: #cde2f5; }
+  .tag-live    { background: var(--teal);   color: white; }
+  .tag-waiting { background: var(--amber);  color: white; }
+  .tag-ice     { background: var(--blue);   color: white; }
+
+  /* SOLUTION TRACKS */
+  .track { border: 1px solid var(--ink-faint); border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+
+  .track-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .track-header.track-urgent { background: #fdecea; }
+  .track-header.track-mid    { background: #fdf3e3; }
+  .track-header.track-supp   { background: #f0ebe8; }
+
+  .track-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; font-weight: 600; color: var(--ink); flex: 1; }
+
+  .track-deadline {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .track-urgent .track-deadline { background: var(--accent); color: white; }
+  .track-mid    .track-deadline { background: var(--amber);  color: white; }
+  .track-supp   .track-deadline { background: var(--ink-light); color: white; }
+
+  .track-body { background: white; padding: 1.25rem 1.5rem; }
+
+  .solution-option {
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .solution-option.opt-strong { border-color: #b8dece; background: #f4fbf8; }
+  .solution-option.opt-mid    { border-color: #f0d8a8; background: #fffdf5; }
+  .solution-option.opt-weak   { background: white; }
+
+  .opt-icon  { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .opt-body  { flex: 1; }
+  .opt-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .opt-desc  { font-size: 13px; color: var(--ink-mid); line-height: 1.5; margin-bottom: 0.4rem; }
+  .opt-meta  { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+  .opt-tag { font-size: 11px; padding: 2px 7px; border-radius: 3px; font-weight: 500; }
+  .tag-speed  { background: var(--blue-soft);  color: var(--blue); }
+  .tag-amount { background: var(--green-soft); color: var(--green); }
+  .tag-effort { background: var(--amber-soft); color: var(--amber); }
+  .tag-risk   { background: var(--coral-soft); color: var(--coral); }
+
+  /* STEPS */
+  .steps-list { list-style: none; }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid var(--ink-faint);
+    border-radius: 6px;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  .step-text { font-size: 14px; color: var(--ink-mid); line-height: 1.6; }
+  .step-text strong { font-weight: 500; color: var(--ink); display: block; margin-bottom: 0.1rem; }
+
+  /* READING LIST */
+  .reading-list { background: var(--ink); color: white; border-radius: 6px; padding: 1.5rem 1.75rem; margin-top: 1.5rem; }
+  .reading-list-title { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+  .reading-list ol { list-style: none; counter-reset: book; }
+  .reading-list li { counter-increment: book; display: flex; gap: 0.75rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.75); }
+  .reading-list li:last-child { border-bottom: none; }
+  .reading-list li::before { content: counter(book); font-size: 11px; color: rgba(255,255,255,0.3); min-width: 14px; flex-shrink: 0; }
+  .reading-list li em { font-style: normal; color: white; font-weight: 500; }
+
+  /* PLACEHOLDER */
+  .placeholder-card { border: 2px dashed var(--ink-faint); border-radius: 6px; padding: 2rem; text-align: center; color: var(--ink-light); font-size: 14px; line-height: 1.6; }
+  .placeholder-card strong { display: block; color: var(--ink-mid); margin-bottom: 0.25rem; font-weight: 500; }
+
+  .divider { border: none; border-top: 1px solid var(--ink-faint); margin: 2.5rem 0; }
+
+  /* MOBILE */
+  .mobile-nav-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem; left: 1rem;
+    z-index: 200;
+    background: var(--ink);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 0.75rem;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 700px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.25s; }
+    .sidebar.open { transform: translateX(0); }
+    .content { margin-left: 0; }
+    .cs-header, .cs-body { padding: 2rem 1.25rem; }
+    .abw { grid-template-columns: 1fr; }
+    .mobile-nav-toggle { display: block; }
+    .cs-header { padding-top: 3.5rem; }
+  }
+
+
+
+  .prompt-block {
+    background: #1a1814;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.15s;
+  }
+
+  .prompt-block:hover { opacity: 0.9; }
+
+  .prompt-copy-hint {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.75rem;
+  }
+
+  .prompt-block.copied .prompt-copy-hint {
+    color: #5dcaa5;
+  }
+
+  .prompt-text {
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }</style></head><body><main class="content active" id="page-linkedin">
+  <div class="cs-header">
+    <p class="cs-eyebrow">Case study · Swimmer · April 2026</p>
+    <span class="page-type-badge type-case">Case study</span>
+    <h2 class="cs-title">LinkedIn cold outreach — getting ghosted</h2>
+    <div class="abw">
+      <div class="abw-cell">
+        <p class="abw-label">Action taken</p>
+        <p class="abw-text">Sent LinkedIn messages to PMs and POs asking for a demo of Swimmer, an AI kanban board</p>
+      </div>
+      <div class="abw-cell">
+        <p class="abw-label">Behaviour wanted</p>
+        <p class="abw-text">Any response — even "thanks but I'm busy." Ideally: "I'd love to help, let me know when"</p>
+      </div>
+      <div class="abw-cell">
+        <p class="abw-label">What happened</p>
+        <p class="abw-text">Complete silence. One warm contact (Cassie) went cold mid-conversation after a pivot to pitch</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <section class="section">
+      <p class="section-label">Conceptual tools to learn</p>
+
+      <div class="card">
+        <span class="badge badge-purple">Sales framework</span>
+        <h3 class="card-title">WIIFM — What's in it for me?</h3>
+        <p class="card-body">Every message must answer this from the recipient's perspective first. Not your story, not your features — their pain, their gain. If you can't answer it before you write, don't write yet.</p>
+        <span class="ref">Coined by Zig Ziglar, popularised by Brian Tracy. Core concept in Dale Carnegie's <em>How to Win Friends and Influence People</em> (1936)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">Sales framework</span>
+        <h3 class="card-title">PAS — Problem, agitate, solve</h3>
+        <p class="card-body">Open by naming their pain specifically, briefly intensify why it matters, then tease your solution. End with one tiny ask. Your messages did the opposite — solution first, big ask last.</p>
+        <span class="ref">Dan Kennedy, <em>The Ultimate Sales Letter</em> (1990). Called PAS "the most reliable sales formula ever invented."</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-purple">Sales framework</span>
+        <h3 class="card-title">The one-ask rule</h3>
+        <p class="card-body">Cold outreach should contain exactly one ask — the smallest possible. Coffee is ask #5. A 2-minute Loom is ask #1. The bigger the ask, the more trust required — and cold contacts have given you none yet.</p>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). Also Aaron Ross &amp; Marylou Tyler, <em>Predictable Revenue</em> (2011)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Product</span>
+        <h3 class="card-title">ICP — Ideal customer profile</h3>
+        <p class="card-body">Define exactly who your buyer is before messaging anyone — not just their job title, but their day, their pain, and their ability to say yes. Job title alone is the weakest possible targeting.</p>
+        <span class="ref">Geoffrey Moore, <em>Crossing the Chasm</em> (1991) — foundational text on targeting early adopters in B2B tech</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Product</span>
+        <h3 class="card-title">Value proposition — from X to Y</h3>
+        <p class="card-body">Features describe what your product does. A value proposition describes what changes for the customer. "AI-powered kanban" is a feature. "Gets your team from 3 hours of Jira grooming to 20 minutes" is a value proposition.</p>
+        <span class="ref">Geoffrey Moore, <em>Crossing the Chasm</em>; Steve Blank's "We help X do Y by doing Z" from <em>The Startup Owner's Manual</em> (2012)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Product</span>
+        <h3 class="card-title">Customer discovery — The Mom Test</h3>
+        <p class="card-body">Surface real pain before you pitch anything. Ask about behaviour and past experience, never hypothetical future intent. "Would you use this?" is meaningless. "How do you handle this today?" is not.</p>
+        <span class="ref">Rob Fitzpatrick, <em>The Mom Test</em> (2013). Taught at Harvard, MIT, UCL.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">Legitimacy vs connection signals</h3>
+        <p class="card-body">"I'm local" tells someone you're real. It doesn't create warmth or obligation. Legitimacy signals are different from connection signals (I paid attention to you specifically). You were using one to do the job of the other.</p>
+        <span class="ref">Robert Cialdini, <em>Influence: The Psychology of Persuasion</em> (1984)</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">The curiosity gap</h3>
+        <p class="card-body">The most effective cold messages explain just enough to make the reader want to know more. Front-loading everything removes the reason to reply. Leave a gap. Let them close it.</p>
+        <span class="ref">George Loewenstein, "Psychology of Curiosity" (1994) — information gap theory.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-teal">Outreach</span>
+        <h3 class="card-title">Contact temperature — warm, lukewarm, cold</h3>
+        <p class="card-body">Each contact type requires a different strategy. Warm contacts need rekindling before any ask. Cold contacts need pure relevance from word one. Mixing strategies is where your messages broke down.</p>
+        <span class="ref">Aaron Ross &amp; Marylou Tyler, <em>Predictable Revenue</em> (2011). Also Jeb Blount, <em>Fanatical Prospecting</em> (2015).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Psychology — what was really happening</p>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Rapport as currency — ethical vs unethical</h3>
+        <p class="card-body">Building warmth in order to spend it on an ask feels manipulative when spotted. The Cassie conversation collapsed the moment she reread it through this lens. Genuine rapport has no immediate agenda attached.</p>
+        <span class="ref">Dale Carnegie, <em>How to Win Friends and Influence People</em> (1936).</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">False validation seeking</h3>
+        <p class="card-body">Founders unconsciously design feedback loops that protect them from honest signal. Coffee asks and demo offers make it easier for people to be kind than honest. Positive response feels good but teaches you nothing.</p>
+        <span class="ref">Rob Fitzpatrick, <em>The Mom Test</em> (2013). Also Eric Ries, <em>The Lean Startup</em> (2011).</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Strangers are emotionally safer than people you know</h3>
+        <p class="card-body">Cold outreach rejection is low-stakes. Rejection from someone whose opinion matters lands closer to "maybe my thing isn't good." This makes cold outreach feel productive while avoiding the honest feedback that actually moves things forward.</p>
+        <span class="ref">Brené Brown, <em>Daring Greatly</em> (2012). Also implicit in Fitzpatrick's <em>The Mom Test</em>.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-coral">Psychology</span>
+        <h3 class="card-title">Product as identity — the validation trap</h3>
+        <p class="card-body">When Swimmer feels like an expression of you, feedback on Swimmer feels like feedback on you. Reframe: Swimmer is a hypothesis, not a verdict on your worth.</p>
+        <span class="ref">Carol Dweck, <em>Mindset</em> (2006). Also Steve Blank, <em>The Startup Owner's Manual</em>.</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Analysis of your approaches</p>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">You were doing mid-funnel sales at pre-funnel stage</h3>
+        <p class="card-body">Coffee asks and demo offers are mid-funnel behaviour. You haven't yet established that Swimmer solves a real problem for real people. The outreach was premature — not because the messages were badly written, but because the foundation wasn't there yet.</p>
+        <span class="ref">Steve Blank, <em>Four Steps to the Epiphany</em> (2005).</span>
+        <a class="concept-link" href="#concept-funnel">Understand the sales funnel</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">You led with your story instead of their pain</h3>
+        <p class="card-body">Your origin story is genuinely interesting. But to a stranger it answers the wrong question first. They're not asking who built this. They're asking why they should read the next sentence.</p>
+        <span class="ref">Donald Miller, <em>Building a StoryBrand</em> (2017): the customer is the hero, not the founder.</span>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Messages tried to do too many jobs at once</h3>
+        <p class="card-body">Each message simultaneously introduced you, pitched the product, explained the tech, justified your motivation, lowered the stakes, and asked for a meeting. Too much cognitive load. One message, one job.</p>
+        <span class="ref">George Miller, "The Magical Number Seven" (1956). Applied to sales by Jeb Blount in <em>Fanatical Prospecting</em>.</span>
+        <a class="concept-link" href="#concept-message-arch">Understand message architecture</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">Personalisation was categorical, not specific</h3>
+        <p class="card-body">"I've been following Yozu's work" without anything specific signals you did the minimum. Specific signals — a post they made, a problem they described publicly — create genuine felt connection.</p>
+        <span class="ref">Robert Cialdini, <em>Influence</em> (1984).</span>
+        <a class="concept-link" href="#concept-research-intent">Understand research intent</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-amber">Diagnosis</span>
+        <h3 class="card-title">The Cassie pivot was the clearest mistake</h3>
+        <p class="card-body">You had genuine warmth, she was engaged — then "so, my background is in software engineering..." collapsed it instantly. The pivot made the whole prior conversation feel like a setup.</p>
+        <span class="ref">Dale Carnegie, <em>How to Win Friends and Influence People</em> (1936).</span>
+        <a class="concept-link" href="#concept-context-collapse">Understand context collapse</a>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Concept deep dives</p>
+
+      <div class="card card-concept" id="concept-funnel">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">The sales funnel — and where you actually were</h3>
+        <p class="card-body">A sales funnel describes the stages a potential customer moves through from first awareness to paying customer. Jumping stages is one of the most common early founder mistakes.</p>
+        <div class="funnel">
+          <div class="funnel-stage f1"><span class="funnel-stage-label">1. Problem exists</span><span class="funnel-stage-desc">The customer has a pain but may not have named it. Your job: find people who feel it.</span></div>
+          <div class="funnel-stage f2 highlighted"><span class="funnel-stage-label">2. Discovery</span><span class="funnel-stage-desc">Talk to potential customers about their pain — without pitching. The Mom Test lives here.</span><span class="funnel-tag">You should be here</span></div>
+          <div class="funnel-stage f3"><span class="funnel-stage-label">3. Validation</span><span class="funnel-stage-desc">Pain confirmed. You show an early version and watch honest reactions.</span></div>
+          <div class="funnel-stage f4 highlighted"><span class="funnel-stage-label">4. Outreach &amp; demo</span><span class="funnel-stage-desc">You approach qualified leads with a pitch and demo. Coffee meetings live here.</span><span class="funnel-tag">You were acting here</span></div>
+          <div class="funnel-stage f5"><span class="funnel-stage-label">5. Close</span><span class="funnel-stage-desc">The customer becomes a paying user. Proposals, pricing, contracts.</span></div>
+        </div>
+        <p class="card-body">You were asking strangers to trust a product whose value you hadn't yet confirmed to yourself.</p>
+        <span class="ref">Steve Blank, <em>Four Steps to the Epiphany</em> (2005). Also Geoffrey Moore, <em>Crossing the Chasm</em> (1991).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-message-arch">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Message architecture — one message, one job</h3>
+        <p class="card-body">Every piece of outreach should accomplish exactly one thing. When a reader encounters multiple asks in one message, their brain does the easiest thing: nothing.</p>
+        <table class="data-table">
+          <thead><tr><th>Job</th><th class="col-bad">Your messages</th><th class="col-good">One job approach</th></tr></thead>
+          <tbody>
+            <tr><td>Introduce yourself</td><td class="col-bad">✓ included</td><td class="col-good">Message 1 only</td></tr>
+            <tr><td>Name their pain</td><td class="col-bad">✓ included</td><td class="col-good">Message 1 only</td></tr>
+            <tr><td>Explain the product</td><td class="col-bad">✓ included</td><td class="col-good">Message 2, after reply</td></tr>
+            <tr><td>Justify your backstory</td><td class="col-bad">✓ included</td><td class="col-good">Only if asked</td></tr>
+            <tr><td>Ask for a meeting</td><td class="col-bad">✓ included</td><td class="col-good">Tiny ask only</td></tr>
+          </tbody>
+        </table>
+        <span class="ref">Jeb Blount, <em>Fanatical Prospecting</em> (2015). George Miller, "The Magical Number Seven" (1956).</span>
+      </div>
+
+      <div class="card card-concept" id="concept-context-collapse">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Context collapse — why the Cassie pivot felt like a betrayal</h3>
+        <p class="card-body">Context collapse is the moment when someone realises a conversation they thought was one thing was actually another. Cassie thought she was having a warm catch-up. The moment you pivoted to pitch, she retroactively reread the entire conversation — and everything that felt genuine suddenly felt like setup.</p>
+        <p class="card-body">The fix isn't to hide your intentions better. It's to genuinely separate the two conversations. Reconnect with no agenda. Let it breathe. Then days later mention what you're working on naturally, as part of who you are — not as a gear-shift.</p>
+        <span class="ref">danah boyd, <em>It's Complicated: The Social Lives of Networked Teens</em> (2014) — coined context collapse in social media theory.</span>
+      </div>
+
+      <div class="card card-concept" id="concept-research-intent">
+        <span class="badge badge-blue">Concept</span>
+        <h3 class="card-title">Research intent — mining vs curiosity</h3>
+        <p class="card-body">When you scanned profiles looking for a hook, you were asking "what can I use?" — starting from your need and working backwards. That produces generic, categorical observations because you're looking for confirmation rather than understanding.</p>
+        <p class="card-body">Genuine research starts from "why is this specific person the right person?" — asked before you open their profile. In journalism this is called having a line of inquiry rather than a conclusion to confirm.</p>
+        <span class="ref">Carl Bernstein &amp; Bob Woodward, <em>All the President's Men</em> (1974) as a model of inquiry-led investigation. Also Rob Fitzpatrick, <em>The Mom Test</em> (2013).</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="section">
+      <p class="section-label">Next steps — in order</p>
+      <ul class="steps-list">
+        <li class="step"><div class="step-num">1</div><p class="step-text"><strong>Read The Mom Test — Rob Fitzpatrick (2013)</strong>Short, practical, directly addresses where you are. Changes how you have every conversation about Swimmer.</p></li>
+        <li class="step"><div class="step-num">2</div><p class="step-text"><strong>Find one person you know who uses Jira or a kanban tool</strong>Not a demo. Ten minutes of questions about their pain. No mention of Swimmer.</p></li>
+        <li class="step"><div class="step-num">3</div><p class="step-text"><strong>Start showing up on LinkedIn</strong>Comment on posts from PMs complaining about Jira. Not to sell — to exist as someone who understands the problem.</p></li>
+        <li class="step"><div class="step-num">4</div><p class="step-text"><strong>Rewrite your value proposition</strong>Use Steve Blank's formula: "We help [X] do [Y] by doing [Z]." Features come after.</p></li>
+        <li class="step"><div class="step-num">5</div><p class="step-text"><strong>When you do outreach again — one ask, smallest possible</strong>A Loom, not a coffee. Relevance, not warmth. Their pain, not your story.</p></li>
+      </ul>
+      <div class="reading-list">
+        <p class="reading-list-title">Reading list</p>
+        <ol>
+          <li><em>The Mom Test</em> — Rob Fitzpatrick (2013)</li>
+          <li><em>The Ultimate Sales Letter</em> — Dan Kennedy (1990)</li>
+          <li><em>Crossing the Chasm</em> — Geoffrey Moore (1991)</li>
+          <li><em>How to Win Friends and Influence People</em> — Dale Carnegie (1936)</li>
+          <li><em>Building a StoryBrand</em> — Donald Miller (2017)</li>
+          <li><em>Fanatical Prospecting</em> — Jeb Blount (2015)</li>
+          <li><em>Influence: The Psychology of Persuasion</em> — Robert Cialdini (1984)</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main></body></html>
